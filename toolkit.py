@@ -1,0 +1,691 @@
+# Made by Robo, thanks for checking this out!
+
+import subprocess
+import random
+# import time
+
+
+
+# ------------------------
+#   START OF MISC SECTOR
+# ------------------------
+
+class misc:
+    def createSector():
+        sector_name = input("What is the sector name?")
+        sector_borders = "-" * (len(f"Start of {sector_name} sector") + 4)
+        sector = ""
+        sector = f"{sector}# {sector_borders}\n"
+        sector = f"{sector}#   START OF {sector_name.upper()} SECTOR\n"
+        sector = f"{sector}# {sector_borders}\n"
+        sector = f"{sector}\n"
+        sector = f"{sector}class {sector_name.lower()}:\n"
+        sector = f"{sector}\n"
+        sector = f"{sector}# {sector_borders}\n"
+        sector = f"{sector}#    END OF {sector_name.upper()} SECTOR\n"
+        sector = f"{sector}# {sector_borders}"
+        misc.copyToClipboard(sector)
+        print("(automatically copied to clipboard)\n")
+        print(sector)
+
+    def copyToClipboard(text):
+        subprocess.run("clip", input=text, text=True)
+
+# ------------------------
+#    END OF MISC SECTOR
+# ------------------------
+
+
+# ------------------------
+#   START OF NAME SECTOR
+# ------------------------
+
+# 210 each gender (180 last names), 30 each length
+class names:
+    def boyNames(minLetters, maxLetters):
+        if type(minLetters) is not int:
+            print("Please ensure that minLetters is an int.")
+        if type(maxLetters) is not int:
+            print("Please ensure that maxLetters is an int.")
+        if type(minLetters) is int and type(maxLetters) is int:
+            if minLetters > maxLetters:
+                temp = number.swap(minLetters, maxLetters)
+                minLetters = temp[1]
+                maxLetters = temp[0]
+            temp = []
+            for key in names.boys.keys():
+                if int(key) >= minLetters and int(key) <= maxLetters:
+                    for i in range(len(names.boys[key])):
+                        temp.append(names.boys[key][i])
+            return temp
+        print("     (toolkit.py - NAME sector)")
+        return ["ERROR"]
+
+    def girlNames(minLetters, maxLetters):
+        if type(minLetters) is not int:
+            print("Please ensure that minLetters is an int.")
+        if type(maxLetters) is not int:
+            print("Please ensure that maxLetters is an int.")
+        if type(minLetters) is int and type(maxLetters) is int:
+            if minLetters > maxLetters:
+                temp = number.swap(minLetters, maxLetters)
+                minLetters = temp[1]
+                maxLetters = temp[0]
+            temp = []
+            for key in names.girls.keys():
+                if int(key) >= minLetters and int(key) <= maxLetters:
+                    for i in range(len(names.girls[key])):
+                        temp.append(names.girls[key][i])
+            return temp
+        print("     (toolkit.py - NAME sector)")
+        return ["ERROR"]
+
+    def allNames(minLetters, maxLetters):
+        boy_names = names.boyNames(minLetters, maxLetters)
+        girl_names = names.girlNames(minLetters, maxLetters)
+        return boy_names + girl_names # Combines both lists into one
+
+    def lastNames(minLetters, maxLetters):
+        if type(minLetters) is not int:
+            print("Please ensure that minLetters is an int.")
+        if type(maxLetters) is not int:
+            print("Please ensure that maxLetters is an int.")
+        if type(minLetters) is int and type(maxLetters) is int:
+            if minLetters > maxLetters:
+                temp = number.swap(minLetters, maxLetters)
+                minLetters = temp[1]
+                maxLetters = temp[0]
+            temp = []
+            for key in names.last_names.keys():
+                if int(key) >= minLetters and int(key) <= maxLetters:
+                    for i in range(len(names.last_names[key])):
+                        temp.append(names.last_names[key][i])
+            return temp
+        print("     (toolkit.py - NAME sector)")
+        return ["ERROR"]
+
+    def fullName(boy, girl, firstNameMinLetters, firstNameMaxLetters, lastNameMinLetters, lastNameMaxLetters):
+        if type(firstNameMinLetters) is not int:
+            print("Please ensure that firstNameMinLetters is an int.")
+        if type(firstNameMaxLetters) is not int:
+            print("Please ensure that firstNameMaxLetters is an int.")
+        if type(lastNameMinLetters) is not int:
+            print("Please ensure that lastNameMinLetters is an int.")
+        if type(lastNameMaxLetters) is not int:
+            print("Please ensure that lastNameMaxLetters is an int.")
+        if type(boy) is not bool:
+            print("Please ensure that boy is a bool.")
+        if type(girl) is not bool:
+            print("Please ensure that girl is a bool.")
+        if type(boy) is bool and type(girl) is bool:
+            if boy and not girl:
+                temp = [random.choice(names.boyNames(firstNameMinLetters, firstNameMaxLetters))]
+            elif girl and not boy:
+                temp = [random.choice(names.girlNames(firstNameMinLetters, firstNameMaxLetters))]
+            else:
+                temp = [random.choice(names.allNames(firstNameMinLetters, firstNameMaxLetters))]
+            temp.append(random.choice(names.lastNames(lastNameMinLetters, lastNameMaxLetters)))
+            return temp
+        return ['ERROR', 'ERROR']
+
+    # debug functions from here
+    def checkNames():
+        print("Checking letter counts")
+        temp = True
+        for i in range(names.minLetters, names.maxLetters + 1):
+            names_ = names.allNames(i, i) + names.lastNames(i, i)
+            for name in names_:
+                if len(name) != i:
+                    if name in names.boyNames(i, i):
+                        print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: boy")
+                    elif name in names.lastNames(i, i):
+                        print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: last name")
+                    else:
+                        print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: girl")
+                    temp = False
+        if temp:
+            print("There were no wrong letter counts.")
+        print("Checking duplicates")
+        temp = True
+        names_ = names.allNames(names.minLetters, names.maxLetters) + names.lastNames(names.minLetters, names.maxLetters)
+        tested = []
+        for name in names_: # Checks both first and last names for duplicates
+            if name in tested:
+                print(f"{name} is duplicated.")
+                temp = False
+            else:
+                tested.append(name)
+        if temp:
+            print("There were no duplicates.")
+        print("Checks are done.")
+    
+    def sortNames():
+        names_ = sorted(names.boyNames(3, 3))
+        perLine = 10
+        for name in range(0, len(names_), perLine):
+            input(names_[name:name + perLine])
+            misc.copyToClipboard(f"{names_[name:name + perLine]}")
+
+    boys = {
+        "3": ['abe', 'ash', 'ben', 'cal', 'cam', 'dan', 'don', 'eli', 'gus', 'hal',
+              'ian', 'ike', 'jay', 'jim', 'joe', 'kai', 'ken', 'leo', 'max', 'ned',
+              'rex', 'rob', 'ron', 'roy', 'sam', 'ted', 'tim', 'tom', 'wes', 'zac'],
+        "4": ['adam', 'alan', 'alex', 'brad', 'cody', 'cole', 'dean', 'drew', 'eric', 'finn',
+              'hugo', 'ivan', 'jack', 'josh', 'jude', 'kurt', 'kyle', 'liam', 'luke', 'mark',
+              'matt', 'neil', 'noah', 'owen', 'paul', 'ryan', 'sean', 'theo', 'troy', 'wade'],
+        "5": ['aaron', 'blake', 'brent', 'caleb', 'clive', 'dylan', 'ellis', 'ethan', 'felix', 'gavin',
+              'grant', 'harry', 'henry', 'howie', 'irvin', 'james', 'jason', 'kevin', 'lewis', 'lloyd',
+              'logan', 'lucas', 'marco', 'mason', 'nolan', 'oscar', 'peter', 'ryder', 'wayne', 'zayne'],
+        "6": ['adrian', 'alfred', 'andrew', 'archer', 'arthur', 'conrad', 'damien', 'daniel', 'darren', 'dennis',
+              'edward', 'eugene', 'gareth', 'george', 'gordon', 'harvey', 'howard', 'hunter', 'jasper', 'jeremy',
+              'martin', 'martyn', 'marvin', 'morgan', 'nathan', 'oliver', 'philip', 'samuel', 'steven', 'wilbur'],
+        "7": ['anthony', 'bradley', 'brandon', 'cameron', 'chester', 'clifton', 'dominic', 'douglas', 'emerson', 'everett',
+              'forrest', 'freddie', 'gilbert', 'gregory', 'kenneth', 'leonard', 'lincoln', 'malcolm', 'matthew', 'patrick',
+              'randall', 'richard', 'roberto', 'spencer', 'stanley', 'terence', 'tristan', 'wallace', 'wilfred', 'zachary'],
+        "8": ['alastair', 'anderson', 'augustus', 'benjamin', 'bernardo', 'bradford', 'callahan', 'clarence', 'columbus', 'courtney',
+              'dominick', 'emmanuel', 'franklin', 'geoffrey', 'gilberto', 'harrison', 'ignatius', 'jeremiah', 'jonathan', 'leonardo',
+              'marshall', 'matthais', 'nicholas', 'percival', 'reginald', 'roderick', 'terrence', 'thaddeus', 'theodore', 'vincenzo'],
+        "9": ['alexander', 'archibald', 'augustine', 'balthazar', 'christoph', 'cleveland', 'cornelius', 'demetrius', 'dominique', 'donatello',
+              'ellington', 'evangelos', 'feliciano', 'ferdinand', 'florentin', 'francisco', 'frederick', 'guillermo', 'isidorius', 'jefferson',
+              'lafayette', 'maximiano', 'nathanael', 'nathaniel', 'salvatore', 'sebastian', 'timotheus', 'valentino', 'wenceslas', 'zacharias',]}
+    girls = {
+        "3": ['ada', 'amy', 'ana', 'ann', 'ari', 'ava', 'bea', 'bev', 'dot', 'emi',
+              'eva', 'eve', 'flo', 'gia', 'ivy', 'jen', 'joy', 'kim', 'lea', 'liz',
+              'lou', 'may', 'meg', 'mia', 'pam', 'rae', 'sky', 'sue', 'val', 'zoe'],
+        "4": ['anna', 'aria', 'beth', 'cleo', 'cora', 'dawn', 'dora', 'ella', 'emma', 'erin',
+              'faye', 'gina', 'gwen', 'hope', 'iris', 'jade', 'jane', 'jill', 'joan', 'kate',
+              'lily', 'luna', 'maya', 'nina', 'rose', 'ruby', 'sara', 'tara', 'vera', 'zoey'],
+        "5": ['alice', 'amber', 'betty', 'carol', 'chloe', 'clara', 'daisy', 'della', 'edith', 'elise',
+              'ellie', 'emily', 'faith', 'flora', 'freya', 'grace', 'helen', 'janet', 'julia', 'karen',
+              'keira', 'laura', 'layla', 'lucia', 'molly', 'naomi', 'paige', 'sarah', 'tiana', 'wendy'],
+        "6": ['alicia', 'audrey', 'brenda', 'camila', 'carmen', 'celina', 'danika', 'denise', 'elodie', 'evelyn',
+              'gloria', 'hannah', 'janice', 'jolene', 'kendra', 'lilith', 'madlyn', 'marina', 'marion', 'maxine',
+              'miriam', 'nicole', 'phoebe', 'rachel', 'shelby', 'sienna', 'sophie', 'summer', 'violet', 'willow'],
+        "7": ['adeline', 'annabel', 'brianna', 'bridget', 'candice', 'celeste', 'corinne', 'delilah', 'eleanor', 'estelle',
+              'gillian', 'isadora', 'jasmine', 'jessica', 'kaitlyn', 'lucinda', 'marissa', 'matilda', 'melanie', 'monique',
+              'natasha', 'phoenix', 'rebecca', 'rosalie', 'rosalyn', 'roselyn', 'sabrina', 'shelley', 'theresa', 'vanessa'],
+        "8": ['adelaide', 'angelica', 'angelina', 'annalise', 'beatrice', 'camellia', 'caroline', 'celestia', 'charlene', 'cornelia',
+              'danielle', 'delphine', 'dorothea', 'francine', 'georgina', 'glendora', 'harriett', 'isabelle', 'juliette', 'kathleen',
+              'madeline', 'magnolia', 'marianne', 'meredith', 'penelope', 'rosamond', 'rosemary', 'savannah', 'victoria', 'vivienne'],
+        "9": ['alexandra', 'anastasia', 'angelique', 'annabelle', 'cassandra', 'catherine', 'charlotte', 'christina', 'elizabeth', 'francesca',
+              'gabriella', 'gabrielle', 'georgiana', 'gwendolyn', 'henrietta', 'jessamine', 'josephine', 'katherine', 'madeleine', 'marceline',
+              'maribelle', 'mirabelle', 'nicolette', 'priscilla', 'raffaella', 'rosalinda', 'seraphina', 'stephanie', 'valentina', 'veronique']}
+    last_names = {
+        "4": ['bell', 'bush', 'cook', 'dyer', 'ford', 'gage', 'gill', 'gray', 'hall', 'hart',
+              'hays', 'hunt', 'kern', 'king', 'lane', 'loft', 'lyon', 'moss', 'nash', 'pike',
+              'reed', 'rice', 'ross', 'shaw', 'snow', 'ward', 'webb', 'west', 'wood', 'york'],
+        "5": ['adams', 'baker', 'bates', 'booth', 'brown', 'clark', 'coyle', 'cross', 'dixon', 'doyle',
+              'evans', 'floyd', 'gates', 'green', 'hayes', 'hicks', 'jones', 'kelly', 'marlo', 'mills',
+              'moore', 'noble', 'perry', 'price', 'reese', 'slade', 'smith', 'stone', 'wells', 'young'],
+        "6": ['abbott', 'barlow', 'baxter', 'benson', 'brooks', 'burton', 'carson', 'clarke', 'conway', 'dalton',
+              'fisher', 'foster', 'fowler', 'gibson', 'greene', 'henson', 'hughes', 'keller', 'lowell', 'miller',
+              'morris', 'murphy', 'parker', 'porter', 'powers', 'ramsey', 'reeves', 'simons', 'walker', 'walton'],
+        "7": ['baldwin', 'carroll', 'chapman', 'collins', 'dawkins', 'dunford', 'edwards', 'ellison', 'fleming', 'garrett',
+              'griffin', 'hancock', 'harwood', 'higgins', 'hodgson', 'holland', 'jenkins', 'manning', 'martins', 'parsons',
+              'pollard', 'presley', 'roberts', 'shelton', 'simmons', 'thomson', 'watkins', 'webster', 'wheeler', 'whitley'],
+        "8": ['ashcroft', 'bancroft', 'beckwith', 'bradshaw', 'carlisle', 'chambers', 'crawford', 'danforth', 'eastwood', 'fletcher',
+              'hardwick', 'hargrove', 'harrigan', 'johnston', 'kirkland', 'langford', 'lockhart', 'lockwood', 'mcdonald', 'mcmillan',
+              'merriman', 'montague', 'nicholls', 'sinclair', 'sterling', 'tolliver', 'westcott', 'whitaker', 'winfield', 'woodruff'],
+        "9": ['ainsworth', 'armstrong', 'bellinger', 'blackburn', 'cavanaugh', 'covington', 'davenport', 'ellington', 'haverford', 'hollister',
+              'kingsford', 'langstaff', 'middleton', 'northcott', 'pemberton', 'rodriguez', 'rosenthal', 'stanfield', 'templeton', 'thornbury',
+              'treadwell', 'underwood', 'wadsworth', 'waterford', 'weatherly', 'westbrook', 'westerman', 'wetherell', 'whitfield', 'winterson']}
+    
+    minLetters = min(int(min(boys.keys())), int(min(girls.keys())), int(min(last_names.keys()))) # Selects smallest length among the three variables
+    maxLetters = max(int(max(boys.keys())), int(max(girls.keys())), int(max(last_names.keys()))) # Selects biggest length among the three variables
+# ------------------------
+#    END OF NAME SECTOR
+# ------------------------
+
+
+# ------------------------
+#   START OF RAND SECTOR
+# ------------------------
+
+class rand:
+    def dice(max):
+        return random.randint(1, max)
+
+    def coin():
+        return random.choice(["heads", "tails"])
+
+    def bool():
+        return random.choice([True, False])
+
+    def multiDice(amount, max):
+        results = []
+        while len(results) != amount:
+            results.append(rand.dice(max))
+        return results
+
+    def multiDiceTotal(amount, max):
+        return sum(rand.multiDice(amount, max))
+
+    def diceAdvantage(amount, max):
+        return max(rand.multiDice(amount, max))
+
+    def diceDisadvantage(amount, max):
+        return min(rand.multiDice(amount, max))
+
+    def modifiers(modifiers, amount):
+        return random.sample(list(modifiers.keys()), amount)
+
+    def roulette():
+        numbers = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
+        number = rand.dice(0, 36)
+        if number == 0:
+            colour = "green"
+        elif number in numbers:
+            colour = "red"
+        else:
+            colour = "black"
+        return colour, number
+
+    def playingCard():
+        suits = ["hearts", "diamonds", "clubs", "spades"]
+        ranks = ["a", "2", "3", "4", "5", "6", "7", "8", "9", "10", "jack", "queen", "king"]
+        suit = random.choice(suits)
+        rank = random.choice(ranks)
+        return suit, rank
+
+# ------------------------
+#    END OF RAND SECTOR
+# ------------------------
+
+
+# --------------------------
+#   START OF NUMBER SECTOR
+# --------------------------
+
+class number:
+    def suffixGenerator(number):
+        if type(number) is not int:
+            print("Please ensure that number is an int")
+            return ""
+        else:
+            number = f"{number}"
+            if number[-1] == "1":
+                if len(number) > 1:
+                    if number[-2] == "1":
+                        temp = "th"
+                    else:
+                        temp = "st"
+                else:
+                    temp = "st"
+            elif number[-1] == "2":
+                if len(number) > 1:
+                    if number[-2] == "1":
+                        temp = "th"
+                    else:
+                        temp = "nd"
+                else:
+                    temp = "nd"
+            elif number[-1] == "3":
+                if len(number) > 1:
+                    if number[-2] == "1":
+                        temp = "th"
+                    else:
+                        temp = "rd"
+                else:
+                    temp = "rd"
+            else:
+                temp = "th"
+        return temp
+
+    def commas(number):
+        if type(number) is not int:
+            print("Please ensure that number is an int.")
+            return number
+        num = []
+        for numb in f"{number}":
+            num.append(numb)
+        for i in range(len(num) - 3, 0, -3):
+            num.insert(i, ",")
+        temp = ""
+        for numb in num:
+            temp = f"{temp}{numb}"
+        return temp
+
+    def calculatePercentage(part, whole, roundTo):
+        if type(part) is not float and type(part) is not int:
+            print("Please ensure that part is a float or an int.")
+            return "ERROR"
+        if part < 0:
+            print("Please ensure that part is greater than 0.")
+            return "ERROR"
+        if type(whole) is not float and type(whole) is not int:
+            print("Please ensure that whole is a float or an int.")
+            return "ERROR"
+        if whole < 0:
+            print("Please ensure that whole is greater than 0.")
+            return "ERROR"
+        if  type(roundTo) is not int:
+            print("Please ensure that roundTo is an int.")
+            return "ERROR"
+        if whole == 0:
+            print("Please ensure that whole is not 0.")
+            return "ERROR"
+        percentage = (part / whole) * 100
+        percentage = round(percentage, roundTo)
+        if roundTo == 0:
+            percentage = int(percentage)
+        return percentage
+
+    def clamp(num, minimum, maximum):
+        if type(num) is not float and type(num) is not int:
+            print("Please ensure that num is a float or int.")
+            return num
+        if type(minimum) is not float and type(minimum) is not int:
+            print("Please ensure that minimum is a float or int.")
+            return num
+        if type(maximum) is not float and type(maximum) is not int:
+            print("Please ensure that maximum is a float or int.")
+            return num
+        if num < minimum:
+            return minimum
+        if num > maximum:
+            return maximum
+        return num
+
+    def swap(num1, num2):
+        return [num2, num1]
+
+# --------------------------
+#    END OF NUMBER SECTOR
+# --------------------------
+
+
+# ------------------------
+#   START OF TEXT SECTOR
+# ------------------------
+
+class text:
+    def a_an(text):
+        vowelSound = tuple([ # needs to start with "an"
+            'hour', 'honour', 'honor', 'mri', 'fbi', 'heir'
+        ])
+        consanantSound = tuple([ # needs to start with "a"
+            'uni', 'use', 'euro', 'one', 'once', 'ufo', 'ewe'
+        ])
+        if type(text) is not str:
+            print("Please ensure that text is a str.")
+            return "a"
+        if len(text) < 1:
+            print("Please ensure that there is something in text.")
+            return "a"
+        if text.lower().startswith(vowelSound):
+            return "an"
+        elif text.lower().startswith(consanantSound):
+            return "a"
+        elif text.lower()[0] in ['a', 'e', 'i', 'o', 'u']:
+            return "an"
+        else:
+            return "a"
+
+    def initials(text):
+        if type(text) is not str:
+            print("Please ensure that text is a str.")
+            return "ERROR"
+        temp = ""
+        text = text.split(" ")
+        for letter in text:
+            temp += letter[0]
+        return temp.upper()
+
+    def format(intext, colour, formatting):
+        if type(intext) is not str:
+            print("Please ensure that text is a str.")
+            return "ERROR"
+        if type(colour) is not str and colour is not False:
+            print("Please ensure that colour is a str or False.")
+            return "ERROR"
+        if type(formatting) is not list:
+            print("Please ensure that formatting is a list.")
+            return "ERROR"
+        if colour != False:
+            if colour.lower() not in text.colours.keys():
+                print(f"Please ensure that colour is one of the following:")
+                print(list(text.colours.keys()))
+                return "ERROR"
+        for format_ in formatting:
+            if format_.lower() not in text.formats.keys():
+                print(f"Please ensure that formatting is one of the following:")
+                print(list(text.formats.keys()))
+                return "ERROR"
+        temp = ""
+        if colour != False:
+            temp = f"{text.colours[colour.lower()]}"
+        for format_ in formatting:
+            temp = f"{temp}{text.formats[format_.lower()]}"
+        temp = f"{temp}{intext}\033[0m"
+        return temp
+
+    # debug functions from here
+    def devFormat():
+        # temp = [["FORMATS      "], ""]
+        # for colour in text.colours.keys():
+        #     temp[0].append(f"{colour.upper()}      ")
+        # for item in temp[0]:
+        #     temp[1] = f"{temp[1]}{item}"
+        # print(temp[1])
+        # for format_ in text.formats.keys():
+        #     temp = f"{format_.upper()}      "
+        #     for colour in text.colours.keys():
+        #         print(f"{temp}a")
+        #         # temp = f"{temp}{text.format('TEXT', colour, [format_])}      " # chat gpt is trying to help me, li just dont want to do the better way
+        print(f"FORMATS           BLACK        RED          GREEN        YELLOW          BLUE         MAGENTA         CYAN         WHITE")
+        for format_ in text.formats:
+            format_name = format_.ljust(max(len(f"{text.formats}") for format_ in text.formats) + 18)
+            print(f"{format_name.upper()}              {text.format('TEXT', 'black', [format_])}         {text.format('TEXT', 'red', [format_])}         {text.format('TEXT', 'green', [format_])}         {text.format('TEXT', 'yellow', [format_])}            {text.format('TEXT', 'blue', [format_])}         {text.format('TEXT', 'magenta', [format_])}            {text.format('TEXT', 'cyan', [format_])}         {text.format('TEXT', 'white', [format_])}")
+        # print(f"DIM               {text.format('TEXT', 'black', [format_])}         {text.format('TEXT', 'red', ['dim'])}         {text.format('TEXT', 'green', ['dim'])}         {text.format('TEXT', 'yellow', ['dim'])}            {text.format('TEXT', 'blue', ['dim'])}         {text.format('TEXT', 'magenta', ['dim'])}            {text.format('TEXT', 'cyan', ['dim'])}         {text.format('TEXT', 'white', ['dim'])}")
+        # print(f"ITALIC            {text.format('TEXT', 'black', ['italic'])}         {text.format('TEXT', 'red', ['italic'])}         {text.format('TEXT', 'green', ['italic'])}         {text.format('TEXT', 'yellow', ['italic'])}            {text.format('TEXT', 'blue', ['italic'])}         {text.format('TEXT', 'magenta', ['italic'])}            {text.format('TEXT', 'cyan', ['italic'])}         {text.format('TEXT', 'white', ['italic'])}")
+        # print(f"UNDERLINE         {text.format('TEXT', 'black', ['underline'])}         {text.format('TEXT', 'red', ['underline'])}         {text.format('TEXT', 'green', ['underline'])}         {text.format('TEXT', 'yellow', ['underline'])}            {text.format('TEXT', 'blue', ['underline'])}         {text.format('TEXT', 'magenta', ['underline'])}            {text.format('TEXT', 'cyan', ['underline'])}         {text.format('TEXT', 'white', ['underline'])}")
+        # print(f"STRIKETHROUGH     {text.format('TEXT', 'black', ['strikethrough'])}         {text.format('TEXT', 'red', ['strikethrough'])}         {text.format('TEXT', 'green', ['strikethrough'])}         {text.format('TEXT', 'yellow', ['strikethrough'])}            {text.format('TEXT', 'blue', ['strikethrough'])}         {text.format('TEXT', 'magenta', ['strikethrough'])}            {text.format('TEXT', 'cyan', ['strikethrough'])}         {text.format('TEXT', 'white', ['strikethrough'])}")
+
+    def test_a_an():
+        print("Type any word to test the an/a detector")
+        print("Type 'quit' to quit")
+        while True:
+            word = input("> ")
+            if word == "quit":
+                break
+            print(f"{text.a_an(word).title()} {word}.\n")
+    
+    colours = {
+        "black": "\033[30m",
+        "red": "\033[31m",
+        "green": "\033[32m",
+        "yellow": "\033[33m",
+        "blue": "\033[34m",
+        "magenta": "\033[35m",
+        "cyan": "\033[36m",
+        "white": "\033[37m",
+        False: ""
+    }
+    formats = {
+        "bold": "\033[1m",
+        "dim": "\033[2m",
+        "italic": "\033[3m",
+        "underline": "\033[4m",
+        "strikethrough": "\033[9m"
+    }
+# ------------------------
+#    END OF TEXT SECTOR
+# ------------------------
+
+
+# -------------------------
+#   START OF LISTS SECTOR
+# -------------------------
+
+class lists:
+    def clearDuplicates(items):
+        if type(items) is not list:
+            print("Please ensure that items is a list.")
+            return items
+        temp = []
+        for item in items:
+            if item not in temp:
+                temp.append(item)
+        return temp
+
+    def splitList(items, groupSize):
+        if type(items) is not list:
+            print("Please ensure that items is a list.")
+            return items
+        if type(groupSize) is not int:
+            print("Please ensure that groupSize is an int.")
+            return items
+        if groupSize <= 0:
+            print("Please ensure that groupSize is bigger than 0")
+            return items
+        temp = [[], []]
+        for item in items:
+            if len(temp[0]) == groupSize:
+                temp[1].append(temp[0])
+                temp[0] = []
+            temp[0].append(item)
+        temp[1].append(temp[0])
+        return temp[1]
+
+    def flattenList(items):
+        if type(items) is not list:
+            print("Please ensure that items is a list.")
+            return items
+        for item in items:
+            if type(item) is not list:
+                print("Please ensure that everything in items is a list")
+                return items
+        temp = []
+        for item in items:
+            temp = temp + item
+        return temp
+
+    alphabet = [
+        'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
+        'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'
+    ]
+    numbers = [
+        '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'
+    ]
+    symbols = [
+        '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '.', ',', '?', '/',
+        '\\', '|', '{', '}', '[', ']', '<', '>', '~', '`', '-', '_', '=', '+'
+    ]
+
+    colours = [
+        "black", "red", "green", "yellow",
+        "blue", "magenta", "cyan", "white"
+    ]
+
+    shapes = {
+        "1": "monogon",
+        "2": "digon",
+        "3": "triangle",
+        "4": "square",
+        "5": "pentagon",
+        "6": "hexagon",
+        "7": "heptagon",
+        "8": "octagon",
+        "9": "nonagon",
+        "10": "decagon",
+        "11": "hendecagon",
+        "12": "dodecagon"
+    }
+
+    time = {
+        "days": [
+            "sunday", "monday", "tuesday", "wednesday",
+            "thursday", "friday", "saturday"
+        ],
+        "lengths": [
+            "second", "minute", "hour", "day",
+            "week", "month", "year"
+        ]
+    }
+
+# -------------------------
+#    END OF LISTS SECTOR
+# -------------------------
+
+
+# ---------------------------------
+#   START OF INPUTHANDLING SECTOR
+# ---------------------------------
+
+class inputHandling:
+    def y_n():
+        while True:
+            temp = input("> ")
+            if len(temp) == 0:
+                print("Please type something.")
+            elif temp[0].lower() not in ['y', 'n']:
+                print("Please type yes or no.")
+            else:
+                return temp
+
+    def safeInput(letters, numbers, symbols, spaces, minLetters, maxLetters):
+        if minLetters != False and type(minLetters) is not int:
+            print("Please ensure that minLetters is either False or int.")
+            return ""
+        if maxLetters != False and type(maxLetters) is not int:
+            print("Please ensure that maxLetters is either False or int.")
+            return ""
+        if minLetters > maxLetters:
+            temp = number.swap(minLetters, maxLetters)
+            minLetters = temp[1]
+            maxLetters = temp[0]
+        allowed = [False] * 4
+        if letters:
+            allowed[0] = "letters"
+        if numbers:
+            allowed[1] = "numbers"
+        if symbols:
+            allowed[2] = "symbols"
+        if spaces:
+            allowed[3] = "spaces"
+        while False in allowed:
+            allowed.remove(False)
+        characters = []
+        if letters:
+            characters += lists.alphabet
+        if numbers:
+            characters += lists.numbers
+        if symbols:
+            characters += lists.symbols
+        if spaces:
+            characters.append(" ")
+        if len(characters) == 0:
+            print("Please ensure that at least one of the following is True:")
+            print("letters, numbers, symbols, spaces")
+            return ""
+        while True:
+            temp = input("> ")
+            temp1 = "nothing_wrong"
+            if len(temp) == 0:
+                temp1 = "no_length"
+            elif minLetters or maxLetters:
+                if len(temp) < minLetters:
+                    print(f"Please {minLetters} or more letters.")
+                elif len(temp) > maxLetters:
+                    print(f"Please {maxLetters} or less letters.")
+            if len(temp) > 0:
+                for letter in temp:
+                    if letter.lower() not in characters:
+                        temp1 = "wrong_characters"
+            if temp1 == "wrong_characters":
+                if len(allowed) == 1:
+                    print(f"Please only use {allowed[0]}.")
+                elif len(allowed) == 2:
+                    print(f"Please only use {allowed[0]} and {allowed[1]}.")
+                elif len(allowed) == 3:
+                    print(f"Please only use {allowed[0]}, {allowed[1]}, and {allowed[2]}.")
+                else:
+                    print(f"Please only use {allowed[0]}, {allowed[1]}, {allowed[2]}, and {allowed[3]}.")
+            elif temp1 == "no_length":
+                print("Please type something.")
+            elif temp1 == "nothing_wrong":
+                return temp
+
+# ---------------------------------
+#    END OF INPUTHANDLING SECTOR
+# ---------------------------------
