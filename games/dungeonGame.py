@@ -213,8 +213,18 @@ class shop:
         ...
 
     def ai_start(roomStats, playerStats, shopItems, itemStats, current):
-        ...
-
+        needs = []
+        if playerStats[current]['health'] <= 40:
+            if 'health potion' not in playerStats[current]['inventory']:
+                needs.append("health")
+        for sale in list(roomStats['shop']['items'].keys()):
+            for item in playerStats[current]['inventory']:
+                if item == "bat":
+                    ...
+                if item == "ball":
+                    ...
+                if item == "slingshot":
+                    ...
 
 class room:
     def go_to_room(roomStats, playerStats, shopItems, itemStats):
@@ -388,3 +398,37 @@ start.generate_room(monsterStats, monsterItems, chestLoot, shopItems, playerStat
 # One extra thought: make sure they also check whether they can afford the potion and whether they already have one. No point buying five health potions when they've already got three!
 
 # That gives you AI that feels like it's making decisions, rather than just following a health threshold.
+
+# I'd go with the priority list, absolutely.
+
+# For example, one teammate might have:
+# 1. Health potions
+# 2. Better weapons
+# 3. Armour
+# 4. Food
+# 5. Save gold
+# Another might have:
+# 1. Better weapons
+# 2. Armour
+# 3. Health potions
+# 4. Gadgets
+# 5. Save gold
+
+# Then, when they enter the shop:
+# - Check their priorities from top to bottom.
+# - Check whether they actually need the item.
+# - Check whether they can afford it.
+# - If they can, decide whether to buy it.
+# - If not, move to the next priority.
+# The part I especially like: you could give each teammate a slightly different priority list. That gives them individual shopping personalities without needing completely different AI scripts.
+
+# OHHH, got you now! So the priority list is generated dynamically every time they enter the shop, based on what they actually need.
+
+# For example:
+# - Health is at 25% → Health potion gets high priority.
+# - Weapon is weaker than shop options → New weapon gets high priority.
+# - Inventory is full → Selling items gets high priority.
+# - Plenty of gold but no useful upgrades → Saving gold becomes the sensible option.
+# Then the AI works through that generated list from highest to lowest priority.
+
+# I actually prefer this over fixed priority lists. It means you only need one AI shopping system, and it adapts to each teammate's situation.
