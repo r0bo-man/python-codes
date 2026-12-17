@@ -98,7 +98,7 @@ def info(playerStats, itemStats):
     print("Inventory:")
     for item in playerStats['person1']['inventory']:
         if item != None:
-            print(f"   · {playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['type'].title()}")
+            print(f"   · {playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['item'].title()}")
     print("Is there any item you would like to know more info about?")
     temp = tk.inputHandling.y_n()
     if temp.lower()[0] == "n":
@@ -144,8 +144,9 @@ class shop:
         print("3· Finish at shop")
         while True:
             temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=False, minLetters=False, maxLetters=False)
-            if temp.lower() == "info":
+            while temp.lower() == "info":
                 info(playerStats, itemStats)
+                temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
             if temp.lower()[0] == "b" or temp == "1":
                 print("You decide to buy items.")
                 shop.buyItems(roomStats, playerStats, shopItems, itemStats)
@@ -200,6 +201,9 @@ class shop:
             print("(type either number or name)")
             while True:
                 temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
+                while temp.lower() == "info":
+                    info(playerStats, itemStats)
+                    temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
                 if temp.isdigit():
                     items = []
                     for item in roomStats['feature']['shop']['items']:
@@ -215,8 +219,6 @@ class shop:
                     else:
                         break
                 else:
-                    if temp.lower() == "info":
-                        info(playerStats, itemStats)
                     items = []
                     for item in roomStats['feature']['shop']['items']:
                         if " " in item:
@@ -250,7 +252,7 @@ class shop:
                     for item in playerStats['person1']['inventory']:
                         if item == None:
                             playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)] = {}
-                            playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['type'] = items[selected_item]
+                            playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['item'] = items[selected_item]
                             if "level" in list(itemStats[items[selected_item]].keys()):
                                 playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['level'] = 1
                             break
@@ -265,7 +267,7 @@ class shop:
         for item in playerStats['person1']['inventory']:
             if item != None:
                 itemNumber += 1
-                print(f"·{itemNumber}·\t·Sell price {itemStats[playerStats['person1']['inventory'][item]['type']]['sell']}·\t·{item.lower().title()}·")
+                print(f"·{itemNumber}·\t·Sell price {itemStats[playerStats['person1']['inventory'][item]['item']]['sell']}·\t·{item.lower().title()}·")
         print("(type either number or name)")
         while True:
             temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
@@ -281,8 +283,9 @@ class shop:
                     temp = int(temp)
                     break
             else:
-                if temp.lower() == "info":
+                while temp.lower() == "info":
                     info(playerStats, itemStats)
+                    temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
                 items = []
                 for item in roomStats['feature']['shop']['items']:
                     if " " in item:
@@ -297,14 +300,14 @@ class shop:
                 else:
                     temp = items.index(temp)
                     break
-        print(f"Are you sure you would like to sell the {playerStats['person1']['inventory'][item]['type']}?")
+        print(f"Are you sure you would like to sell the {playerStats['person1']['inventory'][item]['item']}?")
         confirmation = tk.inputHandling.y_n()
         if confirmation.lower()[0] == "y":
-            print(f"You sell the {playerStats['person1']['inventory'][item]['type']}.")
-            playerStats['person1']['gold'] += itemStats[playerStats['person1']['inventory'][item]['type']]['sell']
+            print(f"You sell the {playerStats['person1']['inventory'][item]['item']}.")
+            playerStats['person1']['gold'] += itemStats[playerStats['person1']['inventory'][item]['item']]['sell']
             playerStats['person1']['inventory'][temp] = None
         else:
-            print(f"You don't sell the {playerStats['person1']['inventory'][item]['type']}")
+            print(f"You don't sell the {playerStats['person1']['inventory'][item]['item']}")
         print(f"Now, would you like to:")
         shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
 
@@ -443,8 +446,8 @@ class start:
         while playerStats['person3']['name'] == playerStats['person2']['name']:
             playerStats['person3']['name'] = random.choice(tk.names.allNames(3, 7))
         playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
-        playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
-        playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
+        playerStats['person2']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
+        playerStats['person3']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
         print("Loading lobby...")
         print("(13 second wait max)")
         print()
