@@ -242,15 +242,16 @@ class shop:
             selected_item = temp
             for item in roomStats['feature']['shop']['items']:
                 items.append(roomStats['feature']['shop']['items'][item]['cost'])
-            if playerStats['person1']['gold'] < items[int(temp) - 1]:
+            if playerStats['person1']['gold'] < items[int(temp)]:
                 print("You do not have enough gold to buy this.")
-                print(f"It costs {items[int(temp) - 1]}, you have {playerStats['person1']['gold']}.")
+                print(f"It costs {items[int(temp)]}, you have {playerStats['person1']['gold']}.")
             else:
                 print("Are you sure you would like to buy this?")
                 temp = tk.inputHandling.y_n()
                 if temp.lower()[0] == "n":
                     print("You don't buy it.")
                 else:
+                    items = []
                     for item in roomStats['feature']['shop']['items']:
                         items.append(roomStats['feature']['shop']['items'][item])
                     print(f"You have bought the {items[selected_item]}.")
