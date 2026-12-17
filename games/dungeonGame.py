@@ -111,6 +111,10 @@ def info(playerStats, itemStats):
         print(f"{items.index(item) + 1}·\t{items[items.index(item)].title()}")
     while True:
         temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
+        while temp.lower() == "info":
+            print("You, you're already looking at the info.")
+            print("Again I ask, what item would you like to get the info about?")
+            temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
         if temp.isdigit():
             if int(temp) < 0:
                 print("Please type either the number or corresponding name.")
@@ -170,6 +174,7 @@ class shop:
                     print("Would you like to see what she has for sale or sell stuff to her?")
                 shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
             else:
+                shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
                 shop.ai_start(roomStats, playerStats, shopItems, itemStats, player)
 
     def buyItems(roomStats, playerStats, shopItems, itemStats):
@@ -267,7 +272,7 @@ class shop:
         for item in playerStats['person1']['inventory']:
             if item != None:
                 itemNumber += 1
-                print(f"·{itemNumber}·\t·Sell price {itemStats[playerStats['person1']['inventory'][item]['item']]['sell']}·\t·{item.lower().title()}·")
+                print(f"·{itemNumber}·\t·Sell price {itemStats[playerStats['person1']['inventory'][itemNumber - 1]['item']]['sell']}·\t·{playerStats['person1']['inventory'][itemNumber - 1]['item'].lower().title()}·")
         print("(type either number or name)")
         while True:
             temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
@@ -287,27 +292,31 @@ class shop:
                     info(playerStats, itemStats)
                     temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
                 items = []
-                for item in roomStats['feature']['shop']['items']:
-                    if " " in item:
-                        item = item.split(" ")
-                        item = item[0]
-                    items.append(item)
+                for item in playerStats['person1']['inventory']:
+                    if item != None:
+                        if " " in item['item']:
+                            item = item.split(" ")
+                            item = item[0]
+                        items.append(item['item'])
                 if " " in temp:
                     temp = temp.split(" ")
                     temp = temp[0]
+                print(items)
                 if temp.lower() not in items:
                     print("Please type either the number or the corresponding name.")
                 else:
-                    temp = items.index(temp)
+                    temp = items.index(temp) + 1
                     break
-        print(f"Are you sure you would like to sell the {playerStats['person1']['inventory'][item]['item']}?")
+        print(playerStats['person1'])
+        print(temp)
+        print(f"Are you sure you would like to sell the {playerStats['person1']['inventory'][temp - 1]['item']}?")
         confirmation = tk.inputHandling.y_n()
         if confirmation.lower()[0] == "y":
-            print(f"You sell the {playerStats['person1']['inventory'][item]['item']}.")
-            playerStats['person1']['gold'] += itemStats[playerStats['person1']['inventory'][item]['item']]['sell']
+            print(f"You sell the {playerStats['person1']['inventory'][temp - 1]['item']}.")
+            playerStats['person1']['gold'] += itemStats[playerStats['person1']['inventory'][temp - 1]['item']]['sell']
             playerStats['person1']['inventory'][temp] = None
         else:
-            print(f"You don't sell the {playerStats['person1']['inventory'][item]['item']}")
+            print(f"You don't sell the {playerStats['person1']['inventory'][temp - 1]['item']}")
         print(f"Now, would you like to:")
         shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
 
