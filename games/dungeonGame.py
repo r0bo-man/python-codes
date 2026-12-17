@@ -23,9 +23,9 @@ monsterItems = {
 }
 
 playerStats = {
-    "person1": {"name": "", "health": 100, "attack": 10, "inventory": [random.choice(['bat', 'ball', 'slingshot'])] + [None] * 6, "gold": 0},  # main player
-    "person2": {"name": "", "health": 100, "attack": 10, "inventory": [random.choice(['bat', 'ball', 'slingshot'])] + [None] * 6, "gold": 0},
-    "person3": {"name": "", "health": 100, "attack": 10, "inventory": [random.choice(['bat', 'ball', 'slingshot'])] + [None] * 6, "gold": 0},
+    "person1": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},  # main player
+    "person2": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},
+    "person3": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},
     "roomsEncountered": 0
 }
 itemStats = {"bat": {
@@ -33,41 +33,47 @@ itemStats = {"bat": {
         "sell": 6,
         "description": "One of three randomly selected starting items.\nSells for 6 gold.\nDeals 5 damamge.",
         "type": "weapon",
-        "attack": 5
+        "attack": 5,
+        "level": 1
     }, "ball": {
         "importance": 2,
         "sell": 2,
         "description": "One of three randomly selected starting items.\nSells for 2 gold.\nDeals 3 damage.",
         "type": "weapon",
-        "attack": 3
+        "attack": 3,
+        "level": 1
     }, "slingshot": {
         "importance": 3,
         "sell": 5,
         "description": "One of three randomly selected starting items.\nSells for 5 gold.\nDeals 4 damage.",
         "type": "weapon",
-        "attack": 4
+        "attack": 4,
+        "level": 1
     }, "health potion": {
         "importance": 1,
         "sell": 3,
         "description": "Heals you some health.\nSells for 3 gold.\nHeals 20 health.",
         "type": "potion",
-        "health": 20
+        "health": 20,
+        "level": 1
     }, "strength potion": {
         "importance": 1,
         "sell": 3,
         "description": "Increases your damage output.\nSells for 3 gold.\nIncreases damage by 5",
         "type": "potion",
-        "attack": 5
+        "attack": 5,
+        "level": 1
     }, "sword": {
         "importance": 4,
         "sell": 9,
         "description": "The greatest weapon.\nSells for 9 gold.\nDeals 10 damage.",
         "type": "weapon",
-        "attack": 10
+        "attack": 10,
+        "level": 1
     }, "key": {
         "importance": 6,
         "sell": 8,
-        "description": "Used to unlock chests.\nSells for 8 gold.",
+        "description": "Used to unlock chests.\nSells for 8 gold.\nCannot combine together unlike other items.",
         "type": "misc"}
 }
 chestLoot = { # percentage chance to spawn one (.../100, 60 = 60%)
@@ -92,7 +98,7 @@ def info(playerStats, itemStats):
     print("Inventory:")
     for item in playerStats['person1']['inventory']:
         if item != None:
-            print(f"   · {playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)].title()}")
+            print(f"   · {playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['type'].title()}")
     print("Is there any item you would like to know more info about?")
     temp = tk.inputHandling.y_n()
     if temp.lower()[0] == "n":
@@ -126,6 +132,11 @@ def info(playerStats, itemStats):
     return
 
 
+
+class combineStation:
+    def go_to_combineStation(playerStats, itemStats):
+        ...
+
 class shop:
     def buy_sell_finish(roomStats, playerStats, shopItems, itemStats):
         print("1· Buy items")
@@ -149,12 +160,16 @@ class shop:
                 print("(1, 2, 3, buy, sell, finish)")
 
     def go_to_shop(roomStats, playerStats, shopItems, itemStats):
-        print(f"The shopkeepers name is {roomStats['feature']['shop']['keeper'].lower().title()}.")
-        if roomStats['feature']['shop']['keeper'].split(" ")[0].lower() in tk.names.boyNames(3, 7):
-            print("Would you like to see what he has for sale or sell stuff to him?")
-        else:
-            print("Would you like to see what she has for sale or sell stuff to her?")
-        shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
+        for player in roomStats['feature']['shop']['order']:
+            if player == "person1":
+                print(f"The shopkeepers name is {roomStats['feature']['shop']['keeper'].lower().title()}.")
+                if roomStats['feature']['shop']['keeper'].split(" ")[0].lower() in tk.names.boyNames(3, 7):
+                    print("Would you like to see what he has for sale or sell stuff to him?")
+                else:
+                    print("Would you like to see what she has for sale or sell stuff to her?")
+                shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
+            else:
+                shop.ai_start(roomStats, playerStats, shopItems, itemStats, player)
 
     def buyItems(roomStats, playerStats, shopItems, itemStats):
         temp = False
@@ -234,7 +249,10 @@ class shop:
                     print(f"You have bought the {items[selected_item]}.")
                     for item in playerStats['person1']['inventory']:
                         if item == None:
-                            playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)] = items[selected_item]
+                            playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)] = {}
+                            playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['type'] = items[selected_item]
+                            if "level" in list(itemStats[items[selected_item]].keys()):
+                                playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['level'] = 1
                             break
                     playerStats['person1']['gold'] -= roomStats['feature']['shop']['items'][items[selected_item]]
                     roomStats['feature']['shop']['items'][items[selected_item]]['stock'] -= 1
@@ -247,7 +265,7 @@ class shop:
         for item in playerStats['person1']['inventory']:
             if item != None:
                 itemNumber += 1
-                print(f"·{itemNumber}·\t·Sell price {itemStats[item]['sell']}·\t·{item.lower().title()}·")
+                print(f"·{itemNumber}·\t·Sell price {itemStats[playerStats['person1']['inventory'][item]['type']]['sell']}·\t·{item.lower().title()}·")
         print("(type either number or name)")
         while True:
             temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
@@ -279,14 +297,14 @@ class shop:
                 else:
                     temp = items.index(temp)
                     break
-        print(f"Are you sure you would like to sell the {playerStats['person1']['inventory'][temp]}?")
+        print(f"Are you sure you would like to sell the {playerStats['person1']['inventory'][item]['type']}?")
         confirmation = tk.inputHandling.y_n()
         if confirmation.lower()[0] == "y":
-            print(f"You sell the {playerStats['person1']['inventory'][temp]}.")
-            playerStats['person1']['gold'] += itemStats[playerStats['person1']['inventory'][temp]]['sell']
+            print(f"You sell the {playerStats['person1']['inventory'][item]['type']}.")
+            playerStats['person1']['gold'] += itemStats[playerStats['person1']['inventory'][item]['type']]['sell']
             playerStats['person1']['inventory'][temp] = None
         else:
-            print(f"You don't sell the {playerStats['person1']['inventory'][temp]}")
+            print(f"You don't sell the {playerStats['person1']['inventory'][item]['type']}")
         print(f"Now, would you like to:")
         shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
 
@@ -299,13 +317,13 @@ class shop:
 
         # healing items
         health = tk.number.calculatePercentage(playerStats[current]['health'], 100, 0)
-        if 0 < health < 20: # 100% chance to buy
+        if 0 < health <= 20: # 100% chance to buy
             buying.append('health')
-        elif 21 < health < 40: # 80% chance to buy
+        elif 21 < health <= 40: # 80% chance to buy
             needs['health'] = 80
-        elif 41 < health < 60: # 50% chance to buy
+        elif 41 < health <= 60: # 50% chance to buy
             needs['health'] = 50
-        elif 61 < health < 80: # 25% chance to buy
+        elif 61 < health <= 80: # 25% chance to buy
             needs['health'] = 25
         else: # 10% chance to buy
             needs['health'] = 10
@@ -320,6 +338,8 @@ class room:
         room.checkRoom(roomStats, playerStats, shopItems, itemStats)
 
     def checkRoom(roomStats, playerStats, shopItems, itemStats):
+        if 'combine station' in list(roomStats['feature'].keys()):
+            combineStation.go_to_combineStation(playerStats)
         if 'shop' in list(roomStats['feature'].keys()):
             print("There is a shop in this room.")
             print("Your party goes up to it.")
@@ -411,7 +431,7 @@ class start:
 
         room.go_to_room(roomStats, playerStats, shopItems, itemStats)
 
-    def setPlayer():
+    def setPlayer(playerStats):
         print("Hello player, what would you like to be named?")
         print("(min 3 letters, max 7 letters)")
         temp = tk.inputHandling.safeInput(letters=True, numbers=False, symbols=False, spaces=False, minLetters=3, maxLetters=7)
@@ -422,6 +442,9 @@ class start:
         playerStats['person3']['name'] = random.choice(tk.names.allNames(3, 7))
         while playerStats['person3']['name'] == playerStats['person2']['name']:
             playerStats['person3']['name'] = random.choice(tk.names.allNames(3, 7))
+        playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
+        playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
+        playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
         print("Loading lobby...")
         print("(13 second wait max)")
         print()
@@ -435,7 +458,7 @@ class start:
         print()
         # time.sleep(float(f"{random.randint(1, 2)}.{random.randint(0, 9)}"))
 
-start.setPlayer()
+start.setPlayer(playerStats)
 start.generate_room(monsterStats, monsterItems, chestLoot, shopItems, playerStats)
 
 
@@ -529,3 +552,14 @@ start.generate_room(monsterStats, monsterItems, chestLoot, shopItems, playerStat
 # Then the AI works through that generated list from highest to lowest priority.
 
 # I actually prefer this over fixed priority lists. It means you only need one AI shopping system, and it adapts to each teammate's situation.
+
+# I'd build the AI in roughly this order:
+# 1. Healing – stay alive.
+# 2. Weapons – deal more damage.
+# 3. Keys / miscellaneous – utility.
+# 4. Anything else – optional purchases.
+
+
+# Ideas:
+# combination station
+# combines items into higher levels, upgrading their damage/healing per level
