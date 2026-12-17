@@ -262,7 +262,10 @@ class shop:
                             if "level" in list(itemStats[items[selected_item]].keys()):
                                 playerStats['person1']['inventory'][playerStats['person1']['inventory'].index(item)]['level'] = 1
                             break
-                    playerStats['person1']['gold'] -= roomStats['feature']['shop']['items'][items[selected_item]]
+                    playerStats['person1']['gold'] -= roomStats['feature']['shop']['items'][selected_item]['cost']
+                    items = []
+                    for item in roomStats['feature']['shop']['items']:
+                        items.append(roomStats['feature']['shop']['items'][item])
                     roomStats['feature']['shop']['items'][items[selected_item]]['stock'] -= 1
                 print("Would you like to:")
                 shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
