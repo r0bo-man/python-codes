@@ -386,8 +386,44 @@ class number:
             return maximum
         return num
 
-    def swap(num1, num2):
-        return [num2, num1]
+    def roman(num):
+        if type(num) is not int:
+            print("Please ensure that num is an int.")
+            return
+        if num < 1:
+            print("Please ensure that num is bigger than 0.")
+            return
+        elif num > 3999:
+            print("Please ensure that num is less than 4,000")
+            return
+        roman_ = ""
+        while True:
+            if num == 0:
+                break
+            else:
+                for temp in number.romans:
+                    if num >= temp:
+                        roman_ = f"{roman_}{number.romans[temp]}"
+                        num -= temp
+                        break
+        return roman_
+
+
+    romans = {
+        1000: 'M',
+        900: 'CM',
+        500: 'D',
+        400: 'CD',
+        100: 'C',
+        90: 'XC',
+        50: 'L',
+        40: 'XL',
+        10: 'X',
+        9: 'IX',
+        5: 'V',
+        4: 'IV',
+        1: 'I'
+    }
 
 # --------------------------
 #    END OF NUMBER SECTOR
