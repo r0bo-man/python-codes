@@ -23,7 +23,7 @@ monsterItems = {
 }
 
 playerStats = {
-    "person1": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},  # main player
+    "person1": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 50},  # main player
     "person2": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},
     "person3": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},
     "roomsEncountered": 0
@@ -197,11 +197,10 @@ class shop:
         else:
             print("What would you like to buy?")
             for item in list(roomStats['feature']['shop']['items'].keys()):
-                # if roomStats['feature']['shop']['items'][item]['stock'] > 0: # shows that there is stock
-                if roomStats['feature']['shop']['items'][item]['stock'] < 0: # shows that there isn't stock
+                if roomStats['feature']['shop']['items'][item]['stock'] > 0: # shows that there is stock
+                # if roomStats['feature']['shop']['items'][item]['stock'] < 0: # shows that there isn't stock
                     print(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·\t·Cost {roomStats['feature']['shop']['items'][item]['cost']}·\t·{item.lower().title()}·")
                 else:
-                    print(tk.text.format(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·{'⠀' * len('\t')}·Cost {roomStats['feature']['shop']['items'][item]['cost']}·{'⠀' * len('\t')}·{item.lower().title()}·", False, ['strikethrough']))
                     print(tk.text.format(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·\t·Cost {roomStats['feature']['shop']['items'][item]['cost']}·\t·{item.lower().title()}·", False, ['strikethrough']))
             print("(type either number or name)")
             while True:
@@ -222,6 +221,7 @@ class shop:
                     elif int(temp) in items:
                         print(f"The {list(roomStats['feature']['shop']['items'])[list(roomStats['feature']['shop']['items']).index(item)]} is out of stock.")
                     else:
+                        temp = int(temp) - 1
                         break
                 else:
                     items = []
@@ -295,8 +295,8 @@ class shop:
                 for item in playerStats['person1']['inventory']:
                     if item != None:
                         if " " in item['item']:
-                            item = item.split(" ")
-                            item = item[0]
+                            item['item'] = item['item'].split(" ")
+                            item['item'] = item['item'][0]
                         items.append(item['item'])
                 if " " in temp:
                     temp = temp.split(" ")
@@ -305,7 +305,7 @@ class shop:
                 if temp.lower() not in items:
                     print("Please type either the number or the corresponding name.")
                 else:
-                    temp = items.index(temp) + 1
+                    temp = items.index(temp.lower()) + 1
                     break
         print(playerStats['person1'])
         print(temp)
@@ -314,7 +314,7 @@ class shop:
         if confirmation.lower()[0] == "y":
             print(f"You sell the {playerStats['person1']['inventory'][temp - 1]['item']}.")
             playerStats['person1']['gold'] += itemStats[playerStats['person1']['inventory'][temp - 1]['item']]['sell']
-            playerStats['person1']['inventory'][temp] = None
+            playerStats['person1']['inventory'][temp - 1] = None
         else:
             print(f"You don't sell the {playerStats['person1']['inventory'][temp - 1]['item']}")
         print(f"Now, would you like to:")
