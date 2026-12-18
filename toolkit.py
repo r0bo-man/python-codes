@@ -495,6 +495,28 @@ class text:
         temp = f"{temp}{intext}\033[0m"
         return temp
 
+    def extraLetter(desired, actual):
+        if type(desired) is not str:
+            print("Please ensure that desired is a str.")
+            return False
+        if type(actual) is not str:
+            print("Please ensure that actual is a str.")
+            return False
+        errors = text.extraLetterList(desired)
+        if actual in errors:
+            return True
+        else:
+            return False
+        
+    def extraLetterList(desired):
+        if type(desired) is not str:
+            print("Please ensure that desired is a str.")
+            return []
+        errors = [desired]
+        for i in range(len(desired)):
+            errors.append(f"{desired[:i]}{desired[i]}{desired[i:]}")
+        return lists.clearDuplicates(errors)
+
     # debug functions from here
     def devFormat():
         # temp = [["FORMATS      "], ""]
