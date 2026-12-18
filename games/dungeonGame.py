@@ -116,7 +116,7 @@ def info(playerStats, itemStats):
             print("You, you're already looking at the info.")
             print("Again I ask, what item would you like to get the info about?")
             temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
-        if tk.text.extraLetter("quit", temp.lower()) or temp.isdigit() and int(temp) == items.index(list(items)[-1]) + 1:
+        if tk.text.extraLetter("quit", temp.lower()) or temp.isdigit() and int(temp) == items.index(list(items)[-1]) + 2:
             print("Returning to last spot.")
             print()
             return
@@ -142,7 +142,7 @@ def info(playerStats, itemStats):
                 temp_ = True
             if temp_:
                 print("Please type either the number or the corresponding name.")
-            elif not temp_ and temp.lower() == "quit" or not temp_ and temp.lower() in tk.text.extraLetterList("quit"):
+            elif not temp_ and temp.lower() == "quit" or not temp_ and tk.text.extraLetter("quit", temp.lower()):
                 print("Returning to last spot.")
                 print()
                 return
@@ -225,7 +225,7 @@ class shop:
             print("(type either number or name)")
             while True:
                 temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
-                while type(temp) is str and temp.lower() == "info" or type(temp) is str and tk.text.extraLetter("info", temp.lower()):
+                while temp.lower() == "info" or tk.text.extraLetter("info", temp.lower()):
                     info(playerStats, itemStats)
                     for item in list(roomStats['feature']['shop']['items'].keys()):
                         if roomStats['feature']['shop']['items'][item]['stock'] > 0: # shows that there is stock
@@ -235,7 +235,7 @@ class shop:
                         print(f"·{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1]) + 2}·\t·BACK·")
                     print("(type either number or name)")
                     temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
-                if type(temp) is str and temp.lower() == "back" or type(temp) is str and tk.text.extraLetter("back", temp.lower()) or temp.isdigit() and int(temp) == f"{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1] + 2)}":
+                if temp.lower() == "back" or tk.text.extraLetter("back", temp.lower()) or temp == f"{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1] + 2)}":
                     print("Would you like to:")
                     shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
                 if temp.isdigit():
@@ -259,14 +259,16 @@ class shop:
                         if " " in item:
                             item = item.split(" ")
                             item = item[0]
-                        items.append(item)
+                        items.append(tk.text.extraLetterList(item))
                     if " " in temp:
                         temp = temp.split(" ")
                         temp = temp[0]
                     if temp.lower() not in items:
                         print("Please type either the number or the corresponding name.")
                     else:
-                        temp = items.index(temp)
+                        for item in roomStats['feature']['shop']['items']:
+                            if temp.lower() in tk.text.extraLetterList(item):
+                                temp = roomStats['feature']['shop']['items'].index(item)
                         break
             items = []
             selected_item = temp
@@ -307,13 +309,17 @@ class shop:
             if item != None:
                 itemNumber += 1
                 print(f"·{itemNumber}·\t·Sell price {itemStats[playerStats['person1']['inventory'][itemNumber - 1]['item']]['sell']}·\t·{playerStats['person1']['inventory'][itemNumber - 1]['item'].lower().title()}·")
+        itemNumber += 1
         print(f"·{itemNumber}·\t·BACK·")
         print("(type either number or name)")
         while True:
             temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
-            while temp.lower() == "info":
+            if temp.lower() == "info":
                 info(playerStats, itemStats)
-                temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
+                shop.sellItems(roomStats, playerStats, shopItems, itemStats)
+            if tk.text.extraLetter("back", temp.lower()):
+                print("Would you like to:")
+                shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
             if temp.isdigit():
                 if int(temp) < 0:
                     print("Please type either the number or the corresponding name.")
@@ -326,16 +332,15 @@ class shop:
                     temp = int(temp)
                     break
             else:
-                if tk.text.extraLetter("back", temp.lower()):
-                    print("Would you like to:")
-                    shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
                 items = []
                 for item in playerStats['person1']['inventory']:
                     if item != None:
                         if " " in item['item']:
-                            item['item'] = item['item'].split(" ")
-                            item['item'] = item['item'][0]
-                        items.append(tk.text.extraLetterList(item['item']))
+                            temp_ = item['item'].split(" ")
+                            temp_ = temp_[0]
+                        else:
+                            temp_ = item['item']
+                        items += tk.text.extraLetterList(item[temp_])
                 if " " in temp:
                     temp = temp.split(" ")
                     temp = temp[0]
@@ -347,8 +352,6 @@ class shop:
                             temp = item
                     temp = playerStats['person1']['inventory'].index(temp) + 1
                     break
-        print(playerStats['person1'])
-        print(temp)
         print(f"Are you sure you would like to sell the {playerStats['person1']['inventory'][temp - 1]['item']}?")
         confirmation = tk.inputHandling.y_n()
         if confirmation.lower()[0] == "y":
