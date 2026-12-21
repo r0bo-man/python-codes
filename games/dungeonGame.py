@@ -243,7 +243,7 @@ class shop:
                     for item in roomStats['feature']['shop']['items']:
                         if roomStats['feature']['shop']['items'][item]['stock'] == 0:
                             # items.append(list(roomStats['feature']['shop']['items']).index(list(roomStats['feature']['shop']['items'])[item]) + 1)
-                            items.append(list(roomStats['feature']['shop']['items']).index(item) + 1)
+                            items.append(list(roomStats['feature']['shop']['items'].keys()).index(item) + 1)
                     if int(temp) < 1:
                         print("Please type either the number or corresponding name.")
                     elif int(temp) > list(roomStats['feature']['shop']['items']).index(list(roomStats['feature']['shop']['items'])[-1]) + 1:
@@ -259,7 +259,7 @@ class shop:
                         if " " in item:
                             item = item.split(" ")
                             item = item[0]
-                        items.append(tk.text.extraLetterList(item))
+                        items += tk.text.extraLetterList(item)
                     if " " in temp:
                         temp = temp.split(" ")
                         temp = temp[0]
@@ -268,7 +268,7 @@ class shop:
                     else:
                         for item in roomStats['feature']['shop']['items']:
                             if temp.lower() in tk.text.extraLetterList(item):
-                                temp = roomStats['feature']['shop']['items'].index(item)
+                                temp = list(roomStats['feature']['shop']['items'].keys()).index(item)
                         break
             items = []
             selected_item = temp
