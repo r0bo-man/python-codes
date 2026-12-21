@@ -160,12 +160,16 @@ class names:
         print("Checks are done.")
     
     def sortNames():
-        names_ = sorted(names.boyNames(3, 3))
         perLine = 10
+        names_ = sorted(names.boyNames(3, 3))
+        print()
         for name in range(0, len(names_), perLine):
-            input(names_[name:name + perLine])
-            misc.copyToClipboard(f"{names_[name:name + perLine]}")
-
+            temp = f"{names_[name:name + perLine]}"
+            temp = f"{temp[16:]}"
+            temp = f"{temp[:-1]}"
+            input(temp)
+            misc.copyToClipboard(temp)
+    
     boys = {
         "3": ['abe', 'ash', 'ben', 'cal', 'cam', 'dan', 'don', 'eli', 'gus', 'hal',
               'ian', 'ike', 'jay', 'jim', 'joe', 'kai', 'ken', 'leo', 'max', 'ned',
@@ -187,7 +191,7 @@ class names:
               'marshall', 'matthais', 'nicholas', 'percival', 'reginald', 'roderick', 'terrence', 'thaddeus', 'theodore', 'vincenzo'],
         "9": ['alexander', 'archibald', 'augustine', 'balthazar', 'christoph', 'cleveland', 'cornelius', 'demetrius', 'dominique', 'donatello',
               'ellington', 'evangelos', 'feliciano', 'ferdinand', 'florentin', 'francisco', 'frederick', 'guillermo', 'isidorius', 'jefferson',
-              'lafayette', 'maximiano', 'nathanael', 'nathaniel', 'salvatore', 'sebastian', 'timotheus', 'valentino', 'wenceslas', 'zacharias',]}
+              'lafayette', 'maximiano', 'nathanael', 'nathaniel', 'salvatore', 'sebastian', 'timotheus', 'valentino', 'wenceslas', 'zacharias']}
     girls = {
         "3": ['ada', 'amy', 'ana', 'ann', 'ari', 'ava', 'bea', 'bev', 'dot', 'emi',
               'eva', 'eve', 'flo', 'gia', 'ivy', 'jen', 'joy', 'kim', 'lea', 'liz',
@@ -232,10 +236,11 @@ class names:
     
     minLetters = min(int(min(boys.keys())), int(min(girls.keys())), int(min(last_names.keys()))) # Selects smallest length among the three variables
     maxLetters = max(int(max(boys.keys())), int(max(girls.keys())), int(max(last_names.keys()))) # Selects biggest length among the three variables
+
 # ------------------------
 #    END OF NAME SECTOR
 # ------------------------
-
+names.sortNames()
 
 # ------------------------
 #   START OF RAND SECTOR
@@ -515,6 +520,8 @@ class text:
         errors = [desired]
         for i in range(len(desired)):
             errors.append(f"{desired[:i]}{desired[i]}{desired[i:]}")
+        for i in range(len(desired)):
+            errors.append(f"{desired[:i - 1]}{desired[i:]}")
         return lists.clearDuplicates(errors)
 
     # debug functions from here
