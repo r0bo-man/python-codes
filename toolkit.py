@@ -130,7 +130,7 @@ class names:
 
     # debug functions from here
     def checkNames():
-        print("Checking letter counts")
+        print(text.format("Letter counts", False, ['underline']))
         temp = True
         for i in range(names.minLetters, names.maxLetters + 1):
             names_ = names.allNames(i, i) + names.lastNames(i, i)
@@ -145,7 +145,8 @@ class names:
                     temp = False
         if temp:
             print("There were no wrong letter counts.")
-        print("Checking duplicates")
+        print()
+        print(text.format("Duplicates", False, ['underline']))
         temp = True
         names_ = names.allNames(names.minLetters, names.maxLetters) + names.lastNames(names.minLetters, names.maxLetters)
         tested = []
@@ -157,6 +158,7 @@ class names:
                 tested.append(name)
         if temp:
             print("There were no duplicates.")
+        print()
         print("Checks are done.")
     
     def sortNames():
@@ -165,7 +167,7 @@ class names:
         print()
         for name in range(0, len(names_), perLine):
             temp = f"{names_[name:name + perLine]}"
-            temp = f"{temp[16:]}"
+            temp = f"{temp[1:]}"
             temp = f"{temp[:-1]}"
             input(temp)
             misc.copyToClipboard(temp)
@@ -230,7 +232,7 @@ class names:
         "8": ['ashcroft', 'bancroft', 'beckwith', 'bradshaw', 'carlisle', 'chambers', 'crawford', 'danforth', 'eastwood', 'fletcher',
               'hardwick', 'hargrove', 'harrigan', 'johnston', 'kirkland', 'langford', 'lockhart', 'lockwood', 'mcdonald', 'mcmillan',
               'merriman', 'montague', 'nicholls', 'sinclair', 'sterling', 'tolliver', 'westcott', 'whitaker', 'winfield', 'woodruff'],
-        "9": ['ainsworth', 'armstrong', 'bellinger', 'blackburn', 'cavanaugh', 'covington', 'davenport', 'ellington', 'haverford', 'hollister',
+        "9": ['ainsworth', 'armstrong', 'bellinger', 'blackburn', 'cavanaugh', 'covington', 'davenport', 'everstone', 'haverford', 'hollister',
               'kingsford', 'langstaff', 'middleton', 'northcott', 'pemberton', 'rodriguez', 'rosenthal', 'stanfield', 'templeton', 'thornbury',
               'treadwell', 'underwood', 'wadsworth', 'waterford', 'weatherly', 'westbrook', 'westerman', 'wetherell', 'whitfield', 'winterson']}
     
@@ -240,7 +242,7 @@ class names:
 # ------------------------
 #    END OF NAME SECTOR
 # ------------------------
-names.sortNames()
+
 
 # ------------------------
 #   START OF RAND SECTOR
@@ -363,7 +365,7 @@ class number:
         if whole < 0:
             print("Please ensure that whole is greater than 0.")
             return "ERROR"
-        if  type(roundTo) is not int:
+        if type(roundTo) is not int:
             print("Please ensure that roundTo is an int.")
             return "ERROR"
         if whole == 0:
@@ -521,7 +523,7 @@ class text:
         for i in range(len(desired)):
             errors.append(f"{desired[:i]}{desired[i]}{desired[i:]}")
         for i in range(len(desired)):
-            errors.append(f"{desired[:i - 1]}{desired[i:]}")
+            errors.append(f"{desired[:i]}{desired[i + 1:]}")
         return lists.clearDuplicates(errors)
 
     # debug functions from here
@@ -536,7 +538,7 @@ class text:
         #     temp = f"{format_.upper()}      "
         #     for colour in text.colours.keys():
         #         print(f"{temp}a")
-        #         # temp = f"{temp}{text.format('TEXT', colour, [format_])}      " # chat gpt is trying to help me, li just dont want to do the better way
+        #         # temp = f"{temp}{text.format('TEXT', colour, [format_])}      " # chat gpt is trying to help me, i just dont want to do the better way
         print(f"FORMATS           BLACK        RED          GREEN        YELLOW          BLUE         MAGENTA         CYAN         WHITE")
         for format_ in text.formats:
             format_name = format_.ljust(max(len(f"{text.formats}") for format_ in text.formats) + 18)
@@ -688,56 +690,55 @@ class inputHandling:
             else:
                 return temp
 
-    def safeInput(letters, numbers, symbols, spaces, minLetters, maxLetters):
+    def safeInput(allowed, minLetters, maxLetters):
+        if type(allowed) is not list:
+            print("Please ensure that allowed is a list.")
+            return ""
         if minLetters != False and type(minLetters) is not int:
             print("Please ensure that minLetters is either False or int.")
             return ""
         if maxLetters != False and type(maxLetters) is not int:
             print("Please ensure that maxLetters is either False or int.")
             return ""
-        if minLetters > maxLetters:
-            temp = number.swap(minLetters, maxLetters)
-            minLetters = temp[1]
-            maxLetters = temp[0]
-        allowed = [False] * 4
-        if letters:
-            allowed[0] = "letters"
-        if numbers:
-            allowed[1] = "numbers"
-        if symbols:
-            allowed[2] = "symbols"
-        if spaces:
-            allowed[3] = "spaces"
-        while False in allowed:
-            allowed.remove(False)
+        if type(minLetters) is int and type(maxLetters) is int:
+            if minLetters > maxLetters:
+                minLetters, maxLetters = maxLetters, minLetters
         characters = []
-        if letters:
-            characters += lists.alphabet
-        if numbers:
-            characters += lists.numbers
-        if symbols:
-            characters += lists.symbols
-        if spaces:
-            characters.append(" ")
+        for item in allowed:
+            if type(item) is not str:
+                print("Please ensure that everything in allowed is a str.")
+                return ""
+            if item.lower() not in ['letters', 'numbers', 'symbols', 'spaces']:
+                print("Please ensure that everything in allowed is in this list:")
+                print('["letters", "numbers", "symbols", "spaces"]')
+                return ""
+            if item.lower() == "letters":
+                characters += lists.alphabet
+            if item.lower() == "numbers":
+                characters += lists.numbers
+            if item.lower() == "symbols":
+                characters += lists.symbols
+            if item.lower() == "spaces":
+                characters += " "
+        characters = lists.clearDuplicates(characters)
         if len(characters) == 0:
-            print("Please ensure that at least one of the following is True:")
-            print("letters, numbers, symbols, spaces")
+            print("Please ensure that there are conditions for input.")
             return ""
         while True:
             temp = input("> ")
-            temp1 = "nothing_wrong"
+            temp1 = []
             if len(temp) == 0:
-                temp1 = "no_length"
-            elif minLetters or maxLetters:
-                if len(temp) < minLetters:
-                    print(f"Please {minLetters} or more letters.")
-                elif len(temp) > maxLetters:
-                    print(f"Please {maxLetters} or less letters.")
+                temp1.append("no_length")
+            elif type(minLetters) is int or type(maxLetters) is int:
+                if type(minLetters) is int and len(temp) < minLetters:
+                    temp1.append("too_short")
+                elif type(maxLetters) is int and len(temp) > maxLetters:
+                    temp1.append("too_long")
             if len(temp) > 0:
                 for letter in temp:
                     if letter.lower() not in characters:
-                        temp1 = "wrong_characters"
-            if temp1 == "wrong_characters":
+                        temp1.append("wrong_characters")
+            if "wrong_characters" in temp1:
                 if len(allowed) == 1:
                     print(f"Please only use {allowed[0]}.")
                 elif len(allowed) == 2:
@@ -746,9 +747,13 @@ class inputHandling:
                     print(f"Please only use {allowed[0]}, {allowed[1]}, and {allowed[2]}.")
                 else:
                     print(f"Please only use {allowed[0]}, {allowed[1]}, {allowed[2]}, and {allowed[3]}.")
-            elif temp1 == "no_length":
+            if "no_length" in temp1:
                 print("Please type something.")
-            elif temp1 == "nothing_wrong":
+            if "too_short" in temp1:
+                print(f"Please {minLetters} or more characters.")
+            if "too_long" in temp1:
+                print(f"Please {maxLetters} or less characters.")
+            if len(temp1) == 0:
                 return temp
 
 # ---------------------------------
