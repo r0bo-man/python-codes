@@ -31,6 +31,11 @@ class misc:
     def copyToClipboard(text):
         subprocess.run("clip", input=text, text=True)
 
+    def isEmpty(variable):
+        if len(variable) == 0:
+            return True
+        return False
+
 # ------------------------
 #    END OF MISC SECTOR
 # ------------------------
@@ -42,6 +47,37 @@ class misc:
 
 # 210 each gender (180 last names), 30 each length
 class names:
+    def generateNames(types, minLetters, maxLetters):
+        if type(types) is not list:
+            print("Please ensure that types is a list.")
+            return ["ERROR"]
+        if type(minLetters) is not int:
+            print("Please ensure that minLetters is an int.")
+            return ["ERROR"]
+        if type(maxLetters) is not int:
+            print("Please ensure that maxLetters is an int.")
+            return ["ERROR"]
+        if misc.isEmpty(types):
+            print("Please ensure that types has at least one of:")
+            print("['boy', 'girl', 'last', 'last names', 'last_names']")
+            return ["ERROR"]
+        generated = []
+        for gender in types:
+            if type(gender) is not str:
+                print("Please ensure that everything in types is a str.")
+                return ["ERROR"]
+            if gender.lower() not in ['boy', 'girl', 'last', 'last names', 'last_names']:
+                print("Please ensure that everything in types is in one of:")
+                print("['boy', 'girl', 'last', 'last names', 'last_names']")
+                return ["ERROR"]
+            if gender.lower() == "boy":
+                generated += names.boyNames(minLetters, maxLetters)
+            elif gender.lower() == "girl":
+                generated += names.girlNames(minLetters, maxLetters)
+            else:
+                generated += names.lastNames(minLetters, maxLetters)
+        return lists.clearDuplicates(generated)
+
     def boyNames(minLetters, maxLetters):
         if type(minLetters) is not int:
             print("Please ensure that minLetters is an int.")
@@ -49,9 +85,7 @@ class names:
             print("Please ensure that maxLetters is an int.")
         if type(minLetters) is int and type(maxLetters) is int:
             if minLetters > maxLetters:
-                temp = number.swap(minLetters, maxLetters)
-                minLetters = temp[1]
-                maxLetters = temp[0]
+                minLetters, maxLetters = maxLetters, minLetters
             temp = []
             for key in names.boys.keys():
                 if int(key) >= minLetters and int(key) <= maxLetters:
@@ -68,9 +102,7 @@ class names:
             print("Please ensure that maxLetters is an int.")
         if type(minLetters) is int and type(maxLetters) is int:
             if minLetters > maxLetters:
-                temp = number.swap(minLetters, maxLetters)
-                minLetters = temp[1]
-                maxLetters = temp[0]
+                minLetters, maxLetters = maxLetters, minLetters
             temp = []
             for key in names.girls.keys():
                 if int(key) >= minLetters and int(key) <= maxLetters:
@@ -92,9 +124,7 @@ class names:
             print("Please ensure that maxLetters is an int.")
         if type(minLetters) is int and type(maxLetters) is int:
             if minLetters > maxLetters:
-                temp = number.swap(minLetters, maxLetters)
-                minLetters = temp[1]
-                maxLetters = temp[0]
+                minLetters, maxLetters = maxLetters, minLetters
             temp = []
             for key in names.last_names.keys():
                 if int(key) >= minLetters and int(key) <= maxLetters:
@@ -278,7 +308,7 @@ class rand:
 
     def roulette():
         numbers = [1, 3, 5, 7, 9, 12, 14, 16, 18, 19, 21, 23, 25, 27, 30, 32, 34, 36]
-        number = rand.dice(0, 36)
+        number = random.randint(0, 36)
         if number == 0:
             colour = "green"
         elif number in numbers:
@@ -308,34 +338,33 @@ class number:
         if type(number) is not int:
             print("Please ensure that number is an int")
             return ""
-        else:
-            number = f"{number}"
-            if number[-1] == "1":
-                if len(number) > 1:
-                    if number[-2] == "1":
-                        temp = "th"
-                    else:
-                        temp = "st"
+        number = f"{number}"
+        if number[-1] == "1":
+            if len(number) > 1:
+                if number[-2] == "1":
+                    temp = "th"
                 else:
                     temp = "st"
-            elif number[-1] == "2":
-                if len(number) > 1:
-                    if number[-2] == "1":
-                        temp = "th"
-                    else:
-                        temp = "nd"
+            else:
+                temp = "st"
+        elif number[-1] == "2":
+            if len(number) > 1:
+                if number[-2] == "1":
+                    temp = "th"
                 else:
                     temp = "nd"
-            elif number[-1] == "3":
-                if len(number) > 1:
-                    if number[-2] == "1":
-                        temp = "th"
-                    else:
-                        temp = "rd"
+            else:
+                temp = "nd"
+        elif number[-1] == "3":
+            if len(number) > 1:
+                if number[-2] == "1":
+                    temp = "th"
                 else:
                     temp = "rd"
             else:
-                temp = "th"
+                temp = "rd"
+        else:
+            temp = "th"
         return temp
 
     def commas(number):
@@ -683,7 +712,7 @@ class inputHandling:
     def y_n():
         while True:
             temp = input("> ")
-            if len(temp) == 0:
+            if misc.isEmpty(temp):
                 print("Please type something.")
             elif temp[0].lower() not in ['y', 'n']:
                 print("Please type yes or no.")
@@ -710,7 +739,7 @@ class inputHandling:
                 return ""
             if item.lower() not in ['letters', 'numbers', 'symbols', 'spaces']:
                 print("Please ensure that everything in allowed is in this list:")
-                print('["letters", "numbers", "symbols", "spaces"]')
+                print("['letters', 'numbers', 'symbols', 'spaces']")
                 return ""
             if item.lower() == "letters":
                 characters += lists.alphabet
@@ -721,13 +750,17 @@ class inputHandling:
             if item.lower() == "spaces":
                 characters += " "
         characters = lists.clearDuplicates(characters)
-        if len(characters) == 0:
+        if misc.isEmpty(characters):
             print("Please ensure that there are conditions for input.")
             return ""
+        temp = []
+        for item in allowed:
+            temp.append(item.lower())
+        allowed = lists.clearDuplicates(temp)
         while True:
             temp = input("> ")
             temp1 = []
-            if len(temp) == 0:
+            if misc.isEmpty(temp) and minLetters != False:
                 temp1.append("no_length")
             elif type(minLetters) is int or type(maxLetters) is int:
                 if type(minLetters) is int and len(temp) < minLetters:
@@ -753,7 +786,7 @@ class inputHandling:
                 print(f"Please {minLetters} or more characters.")
             if "too_long" in temp1:
                 print(f"Please {maxLetters} or less characters.")
-            if len(temp1) == 0:
+            if misc.isEmpty(temp1):
                 return temp
 
 # ---------------------------------
