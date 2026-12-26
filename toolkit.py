@@ -61,12 +61,14 @@ class names:
             print("Please ensure that types has at least one of:")
             print("['boy', 'girl', 'last', 'last names', 'last_names']")
             return ["ERROR"]
+        if minLetters > maxLetters:
+            minLetters, maxLetters = maxLetters, minLetters
         generated = []
         for gender in types:
             if type(gender) is not str:
                 print("Please ensure that everything in types is a str.")
                 return ["ERROR"]
-            if gender.lower() not in ['boy', 'girl', 'last', 'last names', 'last_names']:
+            if gender.lower() not in ['boy', 'girl', 'last', 'last names', 'last_names', 'keep_duplicates']:
                 print("Please ensure that everything in types is in one of:")
                 print("['boy', 'girl', 'last', 'last names', 'last_names']")
                 return ["ERROR"]
@@ -76,7 +78,9 @@ class names:
                 generated += names.girlNames(minLetters, maxLetters)
             else:
                 generated += names.lastNames(minLetters, maxLetters)
-        return lists.clearDuplicates(generated)
+        if "keep_duplicates" not in gender:
+            lists.clearDuplicates(generated)
+        return generated
 
     def boyNames(minLetters, maxLetters):
         if type(minLetters) is not int:
@@ -160,15 +164,18 @@ class names:
 
     # debug functions from here
     def checkNames():
+        totalNames = number.commas(len(names.generateNames(['boy', 'girl'], names.minLetters, names.maxLetters)) * len(names.generateNames(['last names'], names.minLetters, names.maxLetters)))
+        print(f"There are currently {totalNames} possible first + last name combinations.")
+        print()
         print(text.format("Letter counts", False, ['underline']))
         temp = True
         for i in range(names.minLetters, names.maxLetters + 1):
-            names_ = names.allNames(i, i) + names.lastNames(i, i)
+            names_ = names.generateNames(['boy', 'girl', 'last'], i, i)
             for name in names_:
                 if len(name) != i:
-                    if name in names.boyNames(i, i):
+                    if name in names.generateNames(['boy'], i, i):
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: boy")
-                    elif name in names.lastNames(i, i):
+                    elif name in names.generateNames(['last'], i, i):
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: last name")
                     else:
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: girl")
@@ -178,6 +185,7 @@ class names:
         print()
         print(text.format("Duplicates", False, ['underline']))
         temp = True
+        names_ = names.generateNames(['boy', 'girl', 'last', 'keep_duplicates'])
         names_ = names.allNames(names.minLetters, names.maxLetters) + names.lastNames(names.minLetters, names.maxLetters)
         tested = []
         for name in names_: # Checks both first and last names for duplicates
@@ -425,13 +433,14 @@ class number:
     def roman(num):
         if type(num) is not int:
             print("Please ensure that num is an int.")
-            return
+            return ""
         if num < 1:
             print("Please ensure that num is bigger than 0.")
-            return
+            return ""
         elif num > 3999:
-            print("Please ensure that num is less than 4,000")
-            return
+            print("Please ensure that num is 3,999 or less.")
+            print("(that is the max for roman numerals)")
+            return ""
         roman_ = ""
         while True:
             if num == 0:
@@ -507,25 +516,28 @@ class text:
         if type(intext) is not str:
             print("Please ensure that text is a str.")
             return "ERROR"
-        if type(colour) is not str and colour is not False:
-            print("Please ensure that colour is a str or False.")
+        if type(colour) is not str and colour is not None:
+            print("Please ensure that colour is a str or None.")
             return "ERROR"
         if type(formatting) is not list:
             print("Please ensure that formatting is a list.")
             return "ERROR"
-        if colour != False:
-            if colour.lower() not in text.colours.keys():
-                print(f"Please ensure that colour is one of the following:")
-                print(list(text.colours.keys()))
-                return "ERROR"
+        formatting = lists.clearDuplicates(formatting)
+        for format_ in formatting:
+            if type(format_) is not str:
+                print("Please ensure that everything in formatting is a str.")
+        if colour is not None and colour.lower() not in text.colours.keys():
+            print(f"Please ensure that colour is one of the following:")
+            print(list(text.colours.keys()))
+            return "ERROR"
         for format_ in formatting:
             if format_.lower() not in text.formats.keys():
                 print(f"Please ensure that formatting is one of the following:")
                 print(list(text.formats.keys()))
                 return "ERROR"
-        temp = ""
-        if colour != False:
-            temp = f"{text.colours[colour.lower()]}"
+        if colour is None:
+            colour = "None"
+        temp = f"{text.colours[colour.lower()]}"
         for format_ in formatting:
             temp = f"{temp}{text.formats[format_.lower()]}"
         temp = f"{temp}{intext}\033[0m"
@@ -579,11 +591,8 @@ class text:
 
     def test_a_an():
         print("Type any word to test the an/a detector")
-        print("Type 'quit' to quit")
         while True:
             word = input("> ")
-            if word == "quit":
-                break
             print(f"{text.a_an(word).title()} {word}.\n")
     
     colours = {
@@ -595,7 +604,7 @@ class text:
         "magenta": "\033[35m",
         "cyan": "\033[36m",
         "white": "\033[37m",
-        False: ""
+        "none": ""
     }
     formats = {
         "bold": "\033[1m",
@@ -758,12 +767,14 @@ class inputHandling:
             temp.append(item.lower())
         allowed = lists.clearDuplicates(temp)
         while True:
-            temp = input("> ")
+            temp = input("> ")  
             temp1 = []
             if misc.isEmpty(temp) and minLetters != False:
                 temp1.append("no_length")
             elif type(minLetters) is int or type(maxLetters) is int:
-                if type(minLetters) is int and len(temp) < minLetters:
+                if minLetters == maxLetters and len(temp) != minLetters:
+                    temp1.append("wrong_exact")
+                elif type(minLetters) is int and len(temp) < minLetters:
                     temp1.append("too_short")
                 elif type(maxLetters) is int and len(temp) > maxLetters:
                     temp1.append("too_long")
@@ -782,6 +793,8 @@ class inputHandling:
                     print(f"Please only use {allowed[0]}, {allowed[1]}, {allowed[2]}, and {allowed[3]}.")
             if "no_length" in temp1:
                 print("Please type something.")
+            if "wrong_exact" in temp1:
+                print(f"Please use exactly {minLetters} characters.")
             if "too_short" in temp1:
                 print(f"Please {minLetters} or more characters.")
             if "too_long" in temp1:
@@ -792,3 +805,4 @@ class inputHandling:
 # ---------------------------------
 #    END OF INPUTHANDLING SECTOR
 # ---------------------------------
+print(number.commas(len(names.generateNames(['boy', 'girl'], names.minLetters, names.maxLetters)) * len(names.generateNames(['last names'], names.minLetters, names.maxLetters))))
