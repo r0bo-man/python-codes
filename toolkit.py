@@ -164,6 +164,21 @@ class names:
     def checkNames():
         totalNames = number.commas(len(names.generateNames(['boy', 'girl'], names.minLetters, names.maxLetters)) * len(names.generateNames(['last names'], names.minLetters, names.maxLetters)))
         print(f"There are currently {totalNames} possible first + last name combinations.")
+        temp = 0
+        for i in range(names.boyMinLetters, names.boyMaxLetters + 1):
+            temp += len(names.generateNames(['boy', 'keep_duplicates'], i, i))
+        average = number.calculateAverage(temp, names.boyMaxLetters - names.boyMinLetters + 1, 1)
+        print(f"There is an average of {average} boy names per length with a minimum of {names.boyMinLetters} and maximum of {names.boyMaxLetters}")
+        temp = 0
+        for i in range(names.girlMinLetters, names.girlMaxLetters + 1):
+            temp += len(names.generateNames(['girl', 'keep_duplicates'], i, i))
+        average = number.calculateAverage(temp, names.girlMaxLetters - names.girlMinLetters + 1, 1)
+        print(f"There is an average of {average} girl names per length with a minimum of {names.girlMinLetters} and maximum of {names.girlMaxLetters}.")
+        temp = 0
+        for i in range(names.lastMinLetters, names.lastMaxLetters + 1):
+            temp += len(names.generateNames(['last', 'keep_duplicates'], i, i))
+        average = number.calculateAverage(temp, names.lastMaxLetters - names.lastMinLetters + 1, 1)
+        print(f"There is an average of {average} last names per length with a minimum of {names.lastMinLetters} and maximum of {names.lastMaxLetters}.")
         print()
         print(text.format("Letter counts", None, ['underline']))
         temp = True
@@ -173,10 +188,10 @@ class names:
                 if len(name) != i:
                     if name in names.generateNames(['boy'], i, i):
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: boy")
-                    elif name in names.generateNames(['last'], i, i):
-                        print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: last name")
-                    else:
+                    elif name in names.generateNames(['girl'], i, i):
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: girl")
+                    else:
+                        print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: last name")
                     temp = False
         if temp:
             print("There were no wrong letter counts.")
@@ -184,7 +199,6 @@ class names:
         print(text.format("Duplicates", None, ['underline']))
         temp = True
         names_ = names.generateNames(['boy', 'girl', 'last', 'keep_duplicates'], names.minLetters, names.maxLetters)
-        names_ = names.allNames(names.minLetters, names.maxLetters) + names.lastNames(names.minLetters, names.maxLetters)
         tested = []
         for name in names_: # Checks both first and last names for duplicates
             if name in tested:
@@ -279,6 +293,13 @@ class names:
     minLetters = min(min(boys.keys()), min(girls.keys()), min(last_names.keys())) # Selects smallest length among the three variables
     maxLetters = max(max(boys.keys()), max(girls.keys()), max(last_names.keys())) # Selects biggest length among the three variables
 
+    boyMinLetters = min(boys.keys())
+    boyMaxLetters = max(boys.keys())
+    girlMinLetters = min(girls.keys())
+    girlMaxLetters = max(girls.keys())
+    lastMinLetters = min(last_names.keys())
+    lastMaxLetters = max(last_names.keys())
+
 # ------------------------
 #    END OF NAME SECTOR
 # ------------------------
@@ -289,8 +310,8 @@ class names:
 # ------------------------
 
 class rand:
-    def dice(max):
-        return random.randint(1, max)
+    def dice(maximum):
+        return random.randint(1, maximum)
 
     def coin():
         return random.choice(["heads", "tails"])
@@ -298,20 +319,20 @@ class rand:
     def bool():
         return random.choice([True, False])
 
-    def multiDice(amount, max):
+    def multiDice(amount, maximum):
         results = []
         while len(results) != amount:
-            results.append(rand.dice(max))
+            results.append(rand.dice(maximum))
         return results
 
-    def multiDiceTotal(amount, max):
-        return sum(rand.multiDice(amount, max))
+    def multiDiceTotal(amount, maximum):
+        return sum(rand.multiDice(amount, maximum))
 
-    def diceAdvantage(amount, max):
-        return max(rand.multiDice(amount, max))
+    def diceAdvantage(amount, maximum):
+        return max(rand.multiDice(amount, maximum))
 
-    def diceDisadvantage(amount, max):
-        return min(rand.multiDice(amount, max))
+    def diceDisadvantage(amount, maximum):
+        return min(rand.multiDice(amount, maximum))
 
     def modifiers(modifiers, amount):
         return random.sample(list(modifiers.keys()), amount)
@@ -415,6 +436,25 @@ class number:
         if roundTo == 0:
             percentage = int(percentage)
         return percentage
+
+    def calculateAverage(sumOfValues, numberOfValues, roundTo):
+        if type(sumOfValues) is not int:
+            print("Please ensure that sumOfValues is an int.")
+            return "ERROR"
+        if type(numberOfValues) is not int:
+            print("Please ensure that numberOfValues is an int.")
+            return "ERROR"
+        if type(roundTo) is not int:
+            print("Please ensure that roundTo is an int.")
+            return "ERROR"
+        if numberOfValues < 1:
+            print("Please ensure that numberOfValues is more than 0")
+            return "ERROR"
+        average = sumOfValues / numberOfValues
+        average = round(average, roundTo)
+        if roundTo == 0:
+            average = int(average)
+        return average
 
     def clamp(num, minimum, maximum):
         if type(num) is not float and type(num) is not int:
@@ -807,4 +847,3 @@ class inputHandling:
 # ---------------------------------
 #    END OF INPUTHANDLING SECTOR
 # ---------------------------------
-names.sortNames()
