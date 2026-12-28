@@ -2,7 +2,7 @@
 
 import subprocess
 import random
-# import time
+import time
 
 
 
@@ -86,8 +86,10 @@ class names:
     def boyNames(minLetters, maxLetters):
         if type(minLetters) is not int:
             print("Please ensure that minLetters is an int.")
+            return ['ERROR']
         if type(maxLetters) is not int:
             print("Please ensure that maxLetters is an int.")
+            return ['ERROR']
         if type(minLetters) is int and type(maxLetters) is int:
             if minLetters > maxLetters:
                 minLetters, maxLetters = maxLetters, minLetters
@@ -96,14 +98,14 @@ class names:
                 if key >= minLetters and key <= maxLetters:
                     temp += names.boys[key]
             return temp
-        print("     (toolkit.py - NAME sector)")
-        return ["ERROR"]
 
     def girlNames(minLetters, maxLetters):
         if type(minLetters) is not int:
             print("Please ensure that minLetters is an int.")
+            return ['ERROR']
         if type(maxLetters) is not int:
             print("Please ensure that maxLetters is an int.")
+            return ['ERROR']
         if type(minLetters) is int and type(maxLetters) is int:
             if minLetters > maxLetters:
                 minLetters, maxLetters = maxLetters, minLetters
@@ -112,8 +114,6 @@ class names:
                 if key >= minLetters and key <= maxLetters:
                     temp += names.girls[key]
             return temp
-        print("     (toolkit.py - NAME sector)")
-        return ["ERROR"]
 
     def allNames(minLetters, maxLetters):
         boy_names = names.boyNames(minLetters, maxLetters)
@@ -123,8 +123,10 @@ class names:
     def lastNames(minLetters, maxLetters):
         if type(minLetters) is not int:
             print("Please ensure that minLetters is an int.")
+            return ['ERROR']
         if type(maxLetters) is not int:
             print("Please ensure that maxLetters is an int.")
+            return ['ERROR']
         if type(minLetters) is int and type(maxLetters) is int:
             if minLetters > maxLetters:
                 minLetters, maxLetters = maxLetters, minLetters
@@ -133,8 +135,6 @@ class names:
                 if key >= minLetters and key <= maxLetters:
                     temp += names.last_names[key]
             return temp
-        print("     (toolkit.py - NAME sector)")
-        return ["ERROR"]
 
     def fullName(boy, girl, firstNameMinLetters, firstNameMaxLetters, lastNameMinLetters, lastNameMaxLetters):
         if type(firstNameMinLetters) is not int:
@@ -162,33 +162,25 @@ class names:
 
     # debug functions from here
     def checkNames():
-        totalNames = number.commas(len(names.generateNames(['boy', 'girl'], names.minLetters, names.maxLetters)) * len(names.generateNames(['last names'], names.minLetters, names.maxLetters)))
-        print(f"There are currently {totalNames} possible first + last name combinations.")
-        temp = 0
-        for i in range(names.boyMinLetters, names.boyMaxLetters + 1):
-            temp += len(names.generateNames(['boy', 'keep_duplicates'], i, i))
-        average = number.calculateAverage(temp, names.boyMaxLetters - names.boyMinLetters + 1, 1)
-        print(f"There is an average of {average} boy names per length with a minimum of {names.boyMinLetters} and maximum of {names.boyMaxLetters}")
-        temp = 0
-        for i in range(names.girlMinLetters, names.girlMaxLetters + 1):
-            temp += len(names.generateNames(['girl', 'keep_duplicates'], i, i))
-        average = number.calculateAverage(temp, names.girlMaxLetters - names.girlMinLetters + 1, 1)
-        print(f"There is an average of {average} girl names per length with a minimum of {names.girlMinLetters} and maximum of {names.girlMaxLetters}.")
-        temp = 0
-        for i in range(names.lastMinLetters, names.lastMaxLetters + 1):
-            temp += len(names.generateNames(['last', 'keep_duplicates'], i, i))
-        average = number.calculateAverage(temp, names.lastMaxLetters - names.lastMinLetters + 1, 1)
-        print(f"There is an average of {average} last names per length with a minimum of {names.lastMinLetters} and maximum of {names.lastMaxLetters}.")
+        totalNames = len(names.generateNames(['boy', 'girl'], names.minLetters['general'], names.maxLetters['general']))
+        totalNames = totalNames * len(names.generateNames(['last names'], names.minLetters['general'], names.maxLetters['general']))
+        print(f"There are currently {number.commas(totalNames)} possible first + last name combinations.")
+        for type_ in ['boy', 'girl', 'last']:
+            temp = len(names.generateNames([type_, 'keep_duplicates'], names.minLetters[type_], names.maxLetters[type_]))
+            average = number.calculateAverage(temp, names.maxLetters[type_] - names.minLetters[type_] + 1, 1)
+            print(f"There is an average of {average} {type_} names per length with a minimum of {names.minLetters[type_]} letters and maximum of {names.maxLetters[type_]} letters.")
         print()
         print(text.format("Letter counts", None, ['underline']))
         temp = True
-        for i in range(names.minLetters, names.maxLetters + 1):
+        for i in range(names.minLetters['general'], names.maxLetters['general'] + 1):
             names_ = names.generateNames(['boy', 'girl', 'last'], i, i)
+            boy_names = names.generateNames(['boy'], i, i)
+            girl_names = names.generateNames(['girl'], i, i)
             for name in names_:
                 if len(name) != i:
-                    if name in names.generateNames(['boy'], i, i):
+                    if name in boy_names:
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: boy")
-                    elif name in names.generateNames(['girl'], i, i):
+                    elif name in girl_names:
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: girl")
                     else:
                         print(f"Wrong name: {name}, length: {len(name)}, should be: {i}, type: last name")
@@ -198,7 +190,7 @@ class names:
         print()
         print(text.format("Duplicates", None, ['underline']))
         temp = True
-        names_ = names.generateNames(['boy', 'girl', 'last', 'keep_duplicates'], names.minLetters, names.maxLetters)
+        names_ = names.generateNames(['boy', 'girl', 'last', 'keep_duplicates'], names.minLetters['general'], names.maxLetters['general'])
         tested = []
         for name in names_: # Checks both first and last names for duplicates
             if name in tested:
@@ -212,93 +204,97 @@ class names:
         print("Checks are done.")
     
     def sortNames():
-        perLine = 11
-        names_ = sorted(names.lastNames(10, 10)) # remaining old system so that it is harder to mess up
-        print()
-        for name in range(0, len(names_), perLine):
-            temp = f"{names_[name:name + perLine]}"
-            temp = f"{temp[1:]}"
-            temp = f"{temp[:-1]}"
-            input(temp)
-            misc.copyToClipboard(temp)
+        perLine = 13
+        for type_ in ['boy', 'girl', 'last']:
+            for length in range(names.minLetters[type_], names.maxLetters[type_] + 1):
+                names_ = sorted(names.generateNames([type_], length, length))
+                print()
+                for name in range(0, len(names_), perLine):
+                    temp = f"{names_[name:name + perLine]}"
+                    temp = f"{temp[1:]}"
+                    temp = f"{temp[:-1]}"
+                    input(temp)
+                    misc.copyToClipboard(temp)
                 
-    
     boys = {
-        3: ['abe', 'ash', 'ben', 'cal', 'cam', 'dan', 'don', 'eli', 'gus', 'hal', 'ian',
-            'ike', 'jay', 'jim', 'joe', 'kai', 'ken', 'lee', 'leo', 'max', 'ned', 'ray',
-            'rex', 'rob', 'ron', 'roy', 'sam', 'ted', 'tim', 'tom', 'tye', 'wes', 'zac'],
-        4: ['adam', 'alan', 'alex', 'arlo', 'brad', 'cody', 'cole', 'dean', 'drew', 'eric', 'ewan',
-            'finn', 'hugo', 'ivan', 'jack', 'josh', 'jude', 'kurt', 'kyle', 'liam', 'luke', 'mark',
-            'matt', 'neil', 'noah', 'otto', 'owen', 'paul', 'ryan', 'sean', 'theo', 'troy', 'wade'],
-        5: ['aaron', 'blake', 'brent', 'bruno', 'caleb', 'clive', 'dylan', 'ellis', 'elton', 'ethan', 'felix',
-            'gavin', 'grant', 'harry', 'henry', 'howie', 'irvin', 'james', 'jason', 'kevin', 'lewis', 'lloyd',
-            'logan', 'lucas', 'marco', 'mason', 'nolan', 'oscar', 'peter', 'reece', 'ryder', 'wayne', 'zayne'],
-        6: ['adrian', 'albert', 'alfred', 'andrew', 'archer', 'arthur', 'conrad', 'damien', 'daniel', 'darren', 'dennis',
-            'edward', 'emmett', 'eugene', 'gareth', 'george', 'gordon', 'harvey', 'howard', 'hunter', 'jasper', 'jeremy',
-            'martin', 'martyn', 'marvin', 'morgan', 'nathan', 'oliver', 'oswald', 'philip', 'samuel', 'steven', 'wilbur'],
-        7: ['anthony', 'bradley', 'brandon', 'cameron', 'chester', 'clifton', 'dominic', 'douglas', 'elliott', 'emerson', 'everett',
-            'forrest', 'freddie', 'gilbert', 'gregory', 'kenneth', 'leonard', 'lincoln', 'malcolm', 'matthew', 'orlando', 'patrick',
-            'randall', 'richard', 'roberto', 'spencer', 'stanley', 'terence', 'tristan', 'vincent', 'wallace', 'wilfred', 'zachary'],
-        8: ['alastair', 'anderson', 'augustus', 'benjamin', 'bernardo', 'bradford', 'bromwell', 'callahan', 'clarence', 'columbus', 'courtney',
-            'dominick', 'emmanuel', 'franklin', 'geoffrey', 'gilberto', 'harrison', 'ignatius', 'jeremiah', 'jonathan', 'leighton', 'leonardo',
-            'marshall', 'matthais', 'nicholas', 'percival', 'reginald', 'roderick', 'sullivan', 'terrence', 'thaddeus', 'theodore', 'vincenzo'],
-        9: ['alexander', 'archibald', 'augustine', 'balthazar', 'christian', 'christoph', 'cleveland', 'cornelius', 'demetrius', 'dominique', 'donatello',
-            'ellington', 'evangelos', 'feliciano', 'ferdinand', 'florentin', 'francisco', 'frederick', 'guillermo', 'isidorius', 'jefferson', 'lafayette',
-            'marcellus', 'maximiano', 'nathanael', 'nathaniel', 'salvatore', 'sebastian', 'sebastien', 'timotheus', 'valentino', 'wenceslas', 'zacharias']}
+        3: ['abe', 'ace', 'ash', 'ben', 'cal', 'cam', 'dan', 'don', 'ean', 'eli', 'gus', 'hal', 'ian',
+            'ike', 'jay', 'jim', 'joe', 'jon', 'kai', 'ken', 'lee', 'leo', 'lev', 'mac', 'max', 'moe',
+            'raf', 'ray', 'rex', 'rob', 'ron', 'roy', 'sam', 'sol', 'ted', 'tim', 'tom', 'tye', 'zac'],
+        4: ['adam', 'alan', 'alex', 'amos', 'arlo', 'brad', 'carl', 'cody', 'cole', 'dean', 'drew', 'eric', 'ewan',
+            'ezra', 'finn', 'gary', 'hugo', 'ivan', 'jack', 'jett', 'josh', 'jude', 'kurt', 'kyle', 'levi', 'liam',
+            'luke', 'mark', 'matt', 'neil', 'noah', 'otto', 'owen', 'paul', 'ryan', 'sean', 'theo', 'troy', 'wade'],
+        5: ['aaron', 'asher', 'blake', 'brent', 'bruno', 'caleb', 'clive', 'david', 'dylan', 'elias', 'ellis', 'elton', 'ethan',
+            'felix', 'gavin', 'grant', 'harry', 'henry', 'howie', 'irvin', 'james', 'jason', 'kevin', 'lewis', 'lloyd', 'logan',
+            'lucas', 'lukas', 'marco', 'mason', 'mateo', 'nolan', 'oscar', 'peter', 'reece', 'ruben', 'ryder', 'wayne', 'zayne'],
+        6: ['adrian', 'albert', 'alfred', 'andrew', 'archer', 'arthur', 'callum', 'carlos', 'conrad', 'damien', 'daniel', 'darren', 'dennis',
+            'donald', 'edward', 'emmett', 'eugene', 'gareth', 'george', 'gordon', 'harvey', 'howard', 'hunter', 'jasper', 'jeremy', 'johnny',
+            'leonel', 'martin', 'martyn', 'marvin', 'morgan', 'nathan', 'oliver', 'oswald', 'philip', 'rupert', 'samuel', 'steven', 'wilbur'],
+        7: ['abraham', 'aldrich', 'anthony', 'bradley', 'brandon', 'cameron', 'chester', 'clifton', 'dominic', 'douglas', 'elliott', 'emerson', 'everett',
+            'forrest', 'freddie', 'gabriel', 'gilbert', 'gregory', 'kenneth', 'leonard', 'lincoln', 'malcolm', 'matthew', 'merrick', 'michael', 'orlando',
+            'patrick', 'quentin', 'randall', 'richard', 'roberto', 'spencer', 'stanley', 'terence', 'tristan', 'vincent', 'wallace', 'wilfred', 'zachary'],
+        8: ['alastair', 'anderson', 'augustus', 'benedict', 'benjamin', 'bernardo', 'bradford', 'bramwell', 'bromwell', 'callahan', 'clarence', 'columbus', 'courtney',
+            'dominick', 'emmanuel', 'franklin', 'fredrick', 'geoffrey', 'gilberto', 'harrison', 'ignatius', 'jeremiah', 'jonathan', 'lawernce', 'leighton', 'leonardo',
+            'marshall', 'matthais', 'mitchell', 'nicholas', 'percival', 'reginald', 'roderick', 'sheridan', 'sullivan', 'terrence', 'thaddeus', 'theodore', 'vincenzo'],
+        9: ['alexander', 'alexandre', 'archibald', 'augustine', 'balthazar', 'christian', 'christoph', 'cleveland', 'cornelius', 'demetrius', 'demitrius', 'dominique', 'donatello',
+            'ellington', 'evangelos', 'feliciano', 'ferdinand', 'florentin', 'francisco', 'frederick', 'guillermo', 'isidorius', 'jefferson', 'johnathan', 'lafayette', 'marcellus',
+            'maximiano', 'nathanael', 'nathaniel', 'nicodemus', 'peregrine', 'salvatore', 'sebastian', 'sebastien', 'timotheus', 'valentino', 'wenceslas', 'zachariah', 'zacharias']}
     girls = {
-        3: ['ada', 'amy', 'ana', 'ann', 'ari', 'ava', 'bea', 'bev', 'dot', 'emi', 'eva',
-            'eve', 'flo', 'gia', 'ivy', 'jen', 'joy', 'kim', 'kit', 'lea', 'liz', 'lou',
-            'may', 'meg', 'mia', 'pam', 'rae', 'ren', 'sia', 'sky', 'sue', 'val', 'zoe'],
-        4: ['anna', 'aria', 'beth', 'cleo', 'cora', 'dawn', 'dora', 'ella', 'emma', 'erin', 'esme',
-            'faye', 'gina', 'gwen', 'hope', 'iris', 'jade', 'jane', 'jill', 'joan', 'kate', 'lara',
-            'lily', 'luna', 'maya', 'mila', 'nina', 'rose', 'ruby', 'sara', 'tara', 'vera', 'zoey'],
-        5: ['alice', 'amber', 'betty', 'carol', 'chloe', 'clara', 'daisy', 'della', 'edith', 'elise', 'ellie',
-            'emily', 'faith', 'flora', 'freya', 'grace', 'helen', 'janet', 'julia', 'karen', 'keira', 'laura',
-            'layla', 'lucia', 'maren', 'molly', 'naomi', 'nella', 'paige', 'sarah', 'tessa', 'tiana', 'wendy'],
-        6: ['alicia', 'amelia', 'audrey', 'brenda', 'camila', 'carmen', 'celina', 'danika', 'denise', 'elaina', 'elodie',
-            'evelyn', 'gloria', 'hannah', 'janice', 'jolene', 'kendra', 'lauren', 'lilith', 'madlyn', 'marina', 'marion',
-            'maxine', 'miriam', 'nicole', 'phoebe', 'rachel', 'shelby', 'sienna', 'sophie', 'summer', 'violet', 'willow'],
-        7: ['abigail', 'adeline', 'annabel', 'brianna', 'bridget', 'camille', 'candice', 'celeste', 'corinne', 'delilah', 'eleanor',
-            'estelle', 'gillian', 'isadora', 'jasmine', 'jessica', 'kaitlyn', 'lucinda', 'mallory', 'marissa', 'matilda', 'melanie',
-            'monique', 'natasha', 'phoenix', 'rebecca', 'rosalie', 'rosalyn', 'roselyn', 'sabrina', 'shelley', 'theresa', 'vanessa'],
-        8: ['adelaide', 'angelica', 'angelina', 'annalise', 'beatrice', 'brooklyn', 'camellia', 'caroline', 'celestia', 'charlene', 'cornelia',
-            'danielle', 'delphine', 'dorothea', 'francine', 'georgina', 'glendora', 'harriett', 'isabelle', 'juliette', 'kathleen', 'lucienne',
-            'madeline', 'magnolia', 'marianne', 'marigold', 'meredith', 'penelope', 'rosamond', 'rosemary', 'savannah', 'victoria', 'vivienne'],
-        9: ['alexandra', 'anastasia', 'angelique', 'annabelle', 'cassandra', 'catherine', 'celestine', 'charlotte', 'christina', 'elizabeth', 'francesca',
-            'gabriella', 'gabrielle', 'genevieve', 'georgiana', 'gwendolyn', 'henrietta', 'jessamine', 'josephine', 'katherine', 'madeleine', 'marceline',
-            'maribelle', 'melisande', 'mirabelle', 'nicolette', 'priscilla', 'raffaella', 'rosalinda', 'seraphina', 'stephanie', 'valentina', 'veronique']}
+        3: ['ada', 'amy', 'ana', 'ane', 'ann', 'ari', 'ava', 'bea', 'bev', 'bia', 'dot', 'emi', 'eva',
+            'eve', 'fay', 'flo', 'gia', 'ina', 'ivy', 'jen', 'joy', 'kim', 'kit', 'lea', 'liz', 'lou',
+            'may', 'meg', 'mia', 'pam', 'rae', 'ren', 'ria', 'sia', 'sky', 'sue', 'una', 'val', 'zoe'],
+        4: ['alma', 'anna', 'aria', 'barb', 'beth', 'cleo', 'cora', 'dawn', 'dora', 'ella', 'emma', 'erin', 'esme',
+            'faye', 'gina', 'gwen', 'hope', 'inez', 'irie', 'iris', 'jade', 'jane', 'jill', 'joan', 'kate', 'lara',
+            'lily', 'luna', 'maya', 'mila', 'nina', 'rose', 'ruby', 'sala', 'sara', 'tara', 'thea', 'vera', 'zoey'],
+        5: ['alice', 'amber', 'betty', 'carol', 'chloe', 'clara', 'daisy', 'della', 'edith', 'elise', 'eliza', 'ellie', 'emily',
+            'emmie', 'faith', 'flora', 'freya', 'goldy', 'grace', 'helen', 'janet', 'julia', 'karen', 'keira', 'laura', 'layla',
+            'lucia', 'maeve', 'maren', 'misty', 'molly', 'naomi', 'nella', 'paige', 'pippa', 'sarah', 'tessa', 'tiana', 'wendy'],
+        6: ['alicia', 'amelia', 'audrey', 'brenda', 'bretta', 'camila', 'carmen', 'celina', 'claire', 'danika', 'denise', 'elaina', 'elodie',
+            'esther', 'evelyn', 'gloria', 'hannah', 'janice', 'joanne', 'jolene', 'kendra', 'lauren', 'lilith', 'madlyn', 'marina', 'marion',
+            'maxine', 'miriam', 'nicole', 'phoebe', 'rachel', 'sheema', 'shelby', 'sienna', 'sophie', 'summer', 'sylvia', 'violet', 'willow'],
+        7: ['abigail', 'adeline', 'aleanor', 'annabel', 'brianna', 'bridget', 'cambria', 'camille', 'candice', 'celeste', 'corinne', 'delilah', 'eleanor',
+            'estelle', 'gillian', 'isadora', 'jasmine', 'jessica', 'kaitlyn', 'loretta', 'lucinda', 'mallory', 'maribel', 'marissa', 'matilda', 'melanie',
+            'monique', 'natasha', 'phoenix', 'rachell', 'rebecca', 'rosalie', 'rosalyn', 'roselyn', 'sabrina', 'shelley', 'synthia', 'theresa', 'vanessa'],
+        8: ['adelaide', 'angelica', 'angelina', 'annalise', 'beatrice', 'brooklyn', 'camellia', 'caroline', 'celestia', 'charlene', 'clarissa', 'cordelia', 'cornelia',
+            'danielle', 'delielle', 'delphine', 'dorothea', 'francine', 'georgina', 'glendora', 'harriett', 'isabelle', 'juliette', 'kathleen', 'lucienne', 'madeline',
+            'magnolia', 'marianne', 'marigold', 'meredith', 'penelope', 'rosalind', 'rosamond', 'rosemary', 'savannah', 'theodora', 'victoria', 'vivienne', 'winifred'],
+        9: ['alexandra', 'anastasia', 'angelique', 'annabelle', 'cassandra', 'catherine', 'celestina', 'celestine', 'charlotte', 'christina', 'elexandra', 'elizabeth', 'emmabelle',
+            'francesca', 'francisca', 'gabriella', 'gabrielle', 'genevieve', 'georgiana', 'gwendolyn', 'henrietta', 'jessamine', 'josephine', 'katherine', 'madeleine', 'marceline',
+            'maribelle', 'melisande', 'mirabelle', 'nicolette', 'priscilla', 'raffaella', 'rosalinda', 'sarabella', 'seraphina', 'stephanie', 'theodosia', 'valentina', 'veronique']}
     last_names = {
-        4: ['bell', 'bush', 'cook', 'dyer', 'ford', 'gage', 'gill', 'gray', 'hall', 'hart', 'hays',
-            'hunt', 'kern', 'kerr', 'king', 'lane', 'loft', 'lyon', 'moss', 'nash', 'penn', 'pike',
-            'reed', 'rice', 'ross', 'shaw', 'snow', 'voss', 'ward', 'webb', 'west', 'wood', 'york'],
-        5: ['adams', 'baker', 'bates', 'booth', 'brown', 'byrne', 'clark', 'coyle', 'cross', 'dixon', 'doyle',
-            'evans', 'floyd', 'gates', 'green', 'hayes', 'hicks', 'irwin', 'jones', 'kelly', 'marlo', 'mills',
-            'moore', 'myers', 'noble', 'perry', 'price', 'reese', 'slade', 'smith', 'stone', 'wells', 'young'],
-        6: ['abbott', 'barlow', 'baxter', 'benson', 'brooks', 'bryant', 'burton', 'carson', 'clarke', 'conway', 'crosby',
-            'dalton', 'fisher', 'foster', 'fowler', 'gibson', 'greene', 'henson', 'hughes', 'keller', 'lowell', 'miller',
-            'morris', 'murphy', 'parker', 'porter', 'powers', 'ramsey', 'reeves', 'simons', 'sutton', 'walker', 'walton'],
-        7: ['baldwin', 'barrett', 'bennett', 'carroll', 'chapman', 'collins', 'dawkins', 'dunford', 'edwards', 'ellison', 'fleming',
-            'garrett', 'gilmore', 'griffin', 'hancock', 'harwood', 'higgins', 'hodgson', 'holland', 'jenkins', 'manning', 'martins',
-            'parsons', 'pollard', 'presley', 'roberts', 'shelton', 'simmons', 'thomson', 'watkins', 'webster', 'wheeler', 'whitley'],
-        8: ['ashcroft', 'bancroft', 'beckwith', 'bradshaw', 'carlisle', 'chambers', 'crawford', 'danforth', 'eastwood', 'fletcher', 'hardwick',
-            'hargrove', 'harrigan', 'hastings', 'johnston', 'kingsley', 'kirkland', 'langford', 'lockhart', 'lockwood', 'mcdonald', 'mcmillan',
-            'merriman', 'montague', 'newberry', 'nicholls', 'sinclair', 'sterling', 'tolliver', 'westcott', 'whitaker', 'winfield', 'woodruff'],
-        9: ['ainsworth', 'armstrong', 'bellinger', 'blackburn', 'blackwell', 'cavanaugh', 'covington', 'davenport', 'everstone', 'fairchild', 'haverford',
-            'hollister', 'kingsford', 'langstaff', 'middleton', 'northcott', 'pemberton', 'radcliffe', 'rodriguez', 'rosenthal', 'stanfield', 'templeton',
-            'thornbury', 'treadwell', 'underwood', 'wadsworth', 'waterford', 'weatherly', 'westbrook', 'westerman', 'wetherell', 'whitfield', 'winterson'],
-        10: ['applewhite', 'blackstone', 'carmichael', 'carrington', 'cornwallis', 'cunningham', 'eastbourne', 'everingham', 'farnsworth', 'fitzgerald', 'gillingham',
-             'greenfield', 'harrington', 'haverstock', 'huntington', 'kensington', 'livingston', 'manningham', 'mcallister', 'merrifield', 'montgomery', 'pennington',
-             'rutherford', 'southworth', 'stansfield', 'sutherland', 'vanderbilt', 'wainwright', 'weatherall', 'wellington', 'wilmington', 'winchester', 'wooldridge']}
+        4: ['bell', 'bush', 'cook', 'dyer', 'ford', 'frye', 'gage', 'gill', 'gove', 'gray', 'hall', 'hart', 'hays',
+            'hunt', 'kern', 'kerr', 'king', 'lane', 'loft', 'lyon', 'mann', 'moss', 'muir', 'nash', 'penn', 'pike',
+            'reed', 'remy', 'rice', 'ross', 'shaw', 'snow', 'tate', 'voss', 'ward', 'webb', 'west', 'wood', 'york'],
+        5: ['adams', 'aslan', 'baker', 'bates', 'booth', 'brown', 'byrne', 'clark', 'coyle', 'cross', 'dixon', 'dolan', 'doyle',
+            'drake', 'evans', 'floyd', 'gates', 'green', 'hayes', 'hicks', 'irons', 'irwin', 'jones', 'kelly', 'marlo', 'mills',
+            'moore', 'myers', 'noble', 'owens', 'perry', 'price', 'reese', 'slade', 'sloan', 'smith', 'stone', 'wells', 'young'],
+        6: ['abbott', 'arnold', 'barker', 'barlow', 'baxter', 'benson', 'booker', 'brooks', 'bryant', 'burton', 'carson', 'clarke', 'conway',
+            'crosby', 'dalton', 'fisher', 'foster', 'fowler', 'gibson', 'greene', 'henson', 'hughes', 'jansen', 'keller', 'lowell', 'miller',
+            'morris', 'murphy', 'parker', 'peters', 'porter', 'powers', 'ramsey', 'reeves', 'savage', 'simons', 'sutton', 'walker', 'walton'],
+        7: ['ashford', 'baldwin', 'barrett', 'bennett', 'carroll', 'chapman', 'collins', 'crawley', 'dawkins', 'dunford', 'edwards', 'ellison', 'fleming',
+            'garnett', 'garrett', 'gilmore', 'griffin', 'hancock', 'harwood', 'higgins', 'hodgson', 'holland', 'jenkins', 'manning', 'martins', 'parsons',
+            'pollard', 'presley', 'roberts', 'shelton', 'simmons', 'thomson', 'tindall', 'watkins', 'webster', 'wheeler', 'whitley', 'windsor', 'withers', 'a'],
+        8: ['ashcroft', 'bancroft', 'beckwith', 'blackett', 'bradshaw', 'carlisle', 'chadwick', 'chambers', 'clifford', 'crawford', 'danforth', 'eastwood', 'fletcher',
+            'hardwick', 'hargrove', 'harrigan', 'hastings', 'hatfield', 'hollings', 'johnston', 'kingsley', 'kirkland', 'langford', 'lockhart', 'lockwood', 'mcdonald',
+            'mcmillan', 'merriman', 'montague', 'newberry', 'nicholls', 'portillo', 'sinclair', 'sterling', 'tolliver', 'westcott', 'whitaker', 'winfield', 'woodruff'],
+        9: ['ainsworth', 'armstrong', 'beauchamp', 'bellinger', 'blackburn', 'blackwell', 'cavanaugh', 'covington', 'davenport', 'everstone', 'fairchild', 'gerritsen', 'haverford',
+            'hollister', 'kingsford', 'langstaff', 'middleton', 'northcott', 'pattersen', 'patterson', 'pemberley', 'pemberton', 'radcliffe', 'rodriguez', 'rosenthal', 'stanfield',
+            'stevenson', 'templeton', 'thornbury', 'treadwell', 'underwood', 'wadsworth', 'waterford', 'weatherly', 'westbrook', 'westerman', 'wetherell', 'whitfield', 'winterson'],
+        10: ['applewhite', 'bellingham', 'bennington', 'blackstone', 'carmichael', 'carrington', 'cornwallis', 'cunningham', 'eastbourne', 'everingham', 'farnsworth', 'fitzgerald', 'fothergill',
+             'gillingham', 'greenfield', 'harrington', 'haverstock', 'huntingdon', 'huntington', 'kensington', 'leonardsen', 'livingston', 'manningham', 'mcallister', 'merrifield', 'montgomery',
+             'pennington', 'rutherford', 'southworth', 'spellmeyer', 'stansfield', 'sutherland', 'vanderbilt', 'wainwright', 'weatherall', 'wellington', 'wilmington', 'winchester', 'wooldridge']}
     
-    minLetters = min(min(boys.keys()), min(girls.keys()), min(last_names.keys())) # Selects smallest length among the three variables
-    maxLetters = max(max(boys.keys()), max(girls.keys()), max(last_names.keys())) # Selects biggest length among the three variables
-
-    boyMinLetters = min(boys.keys())
-    boyMaxLetters = max(boys.keys())
-    girlMinLetters = min(girls.keys())
-    girlMaxLetters = max(girls.keys())
-    lastMinLetters = min(last_names.keys())
-    lastMaxLetters = max(last_names.keys())
+    minLetters = {
+        "general": min(min(boys.keys()), min(girls.keys()), min(last_names.keys())),
+        "boy": min(boys.keys()),
+        "girl": min(girls.keys()),
+        "last": min(last_names.keys())
+    }
+    maxLetters = {
+        "general": max(max(boys.keys()), max(girls.keys()), max(last_names.keys())),
+        "boy": max(boys.keys()),
+        "girl": max(girls.keys()),
+        "last": max(last_names.keys())
+    }
 
 # ------------------------
 #    END OF NAME SECTOR
@@ -367,7 +363,7 @@ class rand:
 class number:
     def suffixGenerator(number):
         if type(number) is not int:
-            print("Please ensure that number is an int")
+            print("Please ensure that number is an int.")
             return ""
         number = f"{number}"
         if number[-1] == "1":
@@ -711,12 +707,16 @@ class lists:
         'a', 'b', 'c', 'd', 'e', 'f', 'g', 'h', 'i', 'j', 'k', 'l', 'm',
         'n', 'o', 'p', 'q', 'r', 's', 't', 'u', 'v', 'w', 'x', 'y', 'z'
     ]
+    alphabetUpper = [
+        'A', 'B', 'C', 'D', 'E', 'F', 'G', 'H', 'I', 'J', 'K', 'L', 'M',
+        'N', 'O', 'P', 'Q', 'R', 'S', 'T', 'U', 'V', 'W', 'X', 'Y', 'Z'
+    ]
     numbers = [
         '0', '1', '2', '3', '4', '5', '6', '7', '8', '9'
     ]
     symbols = [
-        '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '.', ',', '?', '/',
-        '\\', '|', '{', '}', '[', ']', '<', '>', '~', '`', '-', '_', '=', '+'
+        '!', '@', '#', '$', '%', '^', '&', '*', '(', ')', '.', ',', '?', '/', ":",
+        '\\', '|', '{', '}', '[', ']', '<', '>', '~', '`', '-', '_', '=', '+', "'", '"'
     ]
 
     colours = [
