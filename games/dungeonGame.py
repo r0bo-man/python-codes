@@ -2,9 +2,6 @@ import random
 import time
 import toolkit as tk
 
-boyNames = tk.names.boyNames(3, 7)
-girlNames = tk.names.girlNames(3, 7)
-
 monsterStats = {
     "goblin": {"health": 30, "attack": 5},
     "orc": {"health": 50, "attack": 10},
@@ -23,7 +20,7 @@ monsterItems = {
 }
 
 playerStats = {
-    "person1": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 50},  # main player
+    "person1": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},  # main player
     "person2": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},
     "person3": {"name": "", "health": 100, "attack": 10, "inventory": [None] * 7, "gold": 0},
     "roomsEncountered": 0
@@ -111,11 +108,11 @@ def info(playerStats, itemStats):
         print(f"{items.index(item) + 1}·\t{items[items.index(item)].title()}")
     print(f"{items.index(list(items)[-1]) + 2}·\tQuit (leave the info section)")
     while True:
-        temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
+        temp = tk.inputHandling.safeInput(['letters', 'numbers', 'spaces'], False, False)
         while tk.text.extraLetter("info", temp.lower()):
             print("You, you're already looking at the info.")
             print("Again I ask, what item would you like to get the info about?")
-            temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
+            temp = tk.inputHandling.safeInput(['letters', 'numbers', 'spaces'], False, False)
         if tk.text.extraLetter("quit", temp.lower()) or temp.isdigit() and int(temp) == items.index(list(items)[-1]) + 2:
             print("Returning to last spot.")
             print()
@@ -156,9 +153,36 @@ def info(playerStats, itemStats):
     return
 
 
-
 class combineStation:
     def go_to_combineStation(playerStats, itemStats):
+        for item in playerStats['person1']['inventory']:
+            if item is not None and "level" not in item:
+                temp = True
+        if not temp:
+            print("You do not have any items that can be combined.")
+            print("You have to leave the combine station since you can't use it.")
+            combineStation.leaveCombineStation(playerStats)
+        print("What would you like to combine?")
+        itemNumber = 0
+        for item in playerStats['person1']['inventory']:
+            if type(item) is dict and "level" in item:
+                itemNumber += 1
+                print(f"·{itemNumber}·\t·Current level: {tk.number.romanify(item['level'])}·\t·{item['item']}·")
+        itemNumber += 1
+        print(f"·{itemNumber}·\t·Leave·")
+        while True:
+            temp = tk.inputHandling.safeInput(['letters', 'numbers', 'spaces'], False, False)
+            if tk.text.extraLetter('info', temp):
+                info(playerStats, itemStats)
+                combineStation.go_to_combineStation(playerStats, itemStats)
+            if tk.text.extraLetter('leave', temp):
+                print(f"You leave the {tk.text.format('Combine Station', None, ['bold'])}.")
+                combineStation.leaveCombineStation(playerStats)
+            if temp.isdigit():
+                if temp < 1 or temp > itemNumber:
+                    print("Please ensure that ")
+
+    def leaveCombineStation(playerStats):
         ...
 
 class shop:
@@ -167,8 +191,8 @@ class shop:
         print("2· Sell items")
         print("3· Finish at shop")
         while True:
-            temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=False, minLetters=False, maxLetters=False)
-            if temp.lower() == "info":
+            temp = tk.inputHandling.safeInput(['letters', 'numbers'], False, False)
+            if tk.text.extraLetter("info", temp.lower()):
                 info(playerStats, itemStats)
                 shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
             if temp.lower()[0] == "b" or temp == "1":
@@ -188,13 +212,12 @@ class shop:
         for player in roomStats['feature']['shop']['order']:
             if player == "person1":
                 print(f"The shopkeepers name is {roomStats['feature']['shop']['keeper'].lower().title()}.")
-                if roomStats['feature']['shop']['keeper'].split(" ")[0].lower() in tk.names.boyNames(3, 7):
+                if roomStats['feature']['shop']['keeper'].split(" ")[0].lower() in tk.names.generateNames(['boy'], 3, 8):
                     print("Would you like to see what he has for sale or sell stuff to him?")
                 else:
                     print("Would you like to see what she has for sale or sell stuff to her?")
                 shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
             else:
-                shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
                 shop.ai_start(roomStats, playerStats, shopItems, itemStats, player)
 
     def buyItems(roomStats, playerStats, shopItems, itemStats):
@@ -217,25 +240,18 @@ class shop:
         else:
             print("What would you like to buy?")
             for item in list(roomStats['feature']['shop']['items'].keys()):
-                if roomStats['feature']['shop']['items'][item]['stock'] > 0: # shows that there is stock
+                if roomStats['feature']['shop']['items'][item]['stock'] > 0:
                     print(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·\t·Cost {roomStats['feature']['shop']['items'][item]['cost']}·\t·{item.lower().title()}·")
                 else:
-                    print(tk.text.format(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·\t·Cost {roomStats['feature']['shop']['items'][item]['cost']}·\t·{item.lower().title()}·", False, ['strikethrough']))
-            print(f"·{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1] + 2)}·\t·BACK·")
+                    print(tk.text.format(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·\t·Cost {roomStats['feature']['shop']['items'][item]['cost']}·\t·{item.lower().title()}·", None, ['strikethrough']))
+            print(f"·{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1]) + 2}·\t·BACK·")
             print("(type either number or name)")
             while True:
-                temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
-                while temp.lower() == "info" or tk.text.extraLetter("info", temp.lower()):
+                temp = tk.inputHandling.safeInput(['letters', 'numbers', 'spaces'], False, False)
+                if tk.text.extraLetter("info", temp.lower()):
                     info(playerStats, itemStats)
-                    for item in list(roomStats['feature']['shop']['items'].keys()):
-                        if roomStats['feature']['shop']['items'][item]['stock'] > 0: # shows that there is stock
-                            print(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·\t·Cost {roomStats['feature']['shop']['items'][item]['cost']}·\t·{item.lower().title()}·")
-                        else:
-                            print(tk.text.format(f"·{list(roomStats['feature']['shop']['items']).index(item) + 1}·\t·Cost {roomStats['feature']['shop']['items'][item]['cost']}·\t·{item.lower().title()}·", False, ['strikethrough']))
-                        print(f"·{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1]) + 2}·\t·BACK·")
-                    print("(type either number or name)")
-                    temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
-                if temp.lower() == "back" or tk.text.extraLetter("back", temp.lower()) or temp == f"{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1] + 2)}":
+                    shop.buyItems(roomStats, playerStats, shopItems, itemStats)
+                if tk.text.extraLetter("back", temp.lower()) or temp == f"{list(roomStats['feature']['shop']['items'].keys()).index(list(roomStats['feature']['shop'])[-1] + 2)}":
                     print("Would you like to:")
                     shop.buy_sell_finish(roomStats, playerStats, shopItems, itemStats)
                 if temp.isdigit():
@@ -308,13 +324,13 @@ class shop:
         for item in playerStats['person1']['inventory']:
             if item != None:
                 itemNumber += 1
-                print(f"·{itemNumber}·\t·Sell price {itemStats[playerStats['person1']['inventory'][itemNumber - 1]['item']]['sell']}·\t·{playerStats['person1']['inventory'][itemNumber - 1]['item'].lower().title()}·")
+                print(f"·{itemNumber}·\t·Sell price: {itemStats[playerStats['person1']['inventory'][itemNumber - 1]['item']]['sell']}·\t·{playerStats['person1']['inventory'][itemNumber - 1]['item'].lower().title()}·")
         itemNumber += 1
         print(f"·{itemNumber}·\t·BACK·")
         print("(type either number or name)")
         while True:
-            temp = tk.inputHandling.safeInput(letters=True, numbers=True, symbols=False, spaces=True, minLetters=False, maxLetters=False)
-            if temp.lower() == "info":
+            temp = tk.inputHandling.safeInput(['letters', 'numbers', 'spaces'], False, False)
+            if tk.text.extraLetter("info", temp.lower()):
                 info(playerStats, itemStats)
                 shop.sellItems(roomStats, playerStats, shopItems, itemStats)
             if tk.text.extraLetter("back", temp.lower()):
@@ -367,13 +383,24 @@ class shop:
         ...
 
     def ai_start(roomStats, playerStats, shopItems, itemStats, current):
+        costs = []
+        for item in roomStats['feature']['shop']['items']:
+            costs.append(roomStats['feature']['shop']['items'][item]['cost'])
+        temp = True
+        for cost in costs:
+            if playerStats[current]['gold'] < cost:
+                temp = False
+        if not temp:
+            for item in ...:
+                ...
+        
         needs = {}
         buying = []
 
         # healing items
         health = tk.number.calculatePercentage(playerStats[current]['health'], 100, 0)
         if 0 < health <= 20: # 100% chance to buy
-            buying.append('health')
+            needs['health'] = 100
         elif 21 < health <= 40: # 80% chance to buy
             needs['health'] = 80
         elif 41 < health <= 60: # 50% chance to buy
@@ -383,33 +410,41 @@ class shop:
         else: # 10% chance to buy
             needs['health'] = 10
 
-        # ...
-        ...
+        # new weapon
+        currentDamage = playerStats[current]['attack']
+        for item in playerStats[current]['inventory']:
+            if type(item) is dict:
+                if "attack" in item:
+                    currentDamage += item['attack']
+        for item in ...:
+            ...
 
 
 class room:
     def go_to_room(roomStats, playerStats, shopItems, itemStats):
-        print(f"You go to the {tk.number.commas(playerStats['roomsEncountered'])}{tk.number.suffixGenerator(playerStats['roomsEncountered'])} room.")
+        temp = f"{tk.number.commas(playerStats['roomsEncountered'])}{tk.number.suffixGenerator(playerStats['roomsEncountered'])}"
+        print(f"You go to the {tk.text.format(temp, None, ['bold'])} room.")
         room.checkRoom(roomStats, playerStats, shopItems, itemStats)
 
     def checkRoom(roomStats, playerStats, shopItems, itemStats):
         if 'combine station' in list(roomStats['feature'].keys()):
-            print("There is a combine station in this room.")
+            print(f"There is a {tk.text.format('combine station', None, ['bold'])} in this room.")
             print("Your party goes up to it.")
             combineStation.go_to_combineStation(playerStats)
         if 'shop' in list(roomStats['feature'].keys()):
-            print("There is a shop in this room.")
+            print(f"There is a {tk.text.format('shop', None, ['bold'])} in this room.")
             print("Your party goes up to it.")
             shop.go_to_shop(roomStats, playerStats, shopItems, itemStats)
         if 'chest' in list(roomStats['feature'].keys()) and roomStats['monster']:
-            print("There is a chest in this room.")
-            print(f"But there is also {tk.text.a_an(roomStats['monster']['type'])} {roomStats['monster']['type']}.")
+            print(f"There is a {tk.text.format('chest', None, ['bold'])} in this room.")
+            print(f"But there is also {tk.text.a_an(roomStats['monster']['type'])} {tk.text.format(roomStats['monster']['type'], None, ['bold'])}.")
+            print(f"You have to defeat the {tk.text.format(roomStats['monster']['type'], None, ['bold'])} before you can go to the {tk.text.format('chest', None, ['bold'])}.")
             ...
         if 'chest' in list(roomStats['feature'].keys()) and not roomStats['monster']:
-            print("There is a chest in this room.")
+            print(f"There is a {tk.text.format('chest', None, ['bold'])} in this room.")
             ...
-        if roomStats['monster']:
-            print(f"There is {tk.text.a_an(roomStats['monster']['type'])} {roomStats['monster']['type']}.")
+        if roomStats['monster'] and 'chest' not in list(roomStats['feature'].keys()):
+            print(f"There is {tk.text.a_an(roomStats['monster']['type'])} {tk.text.format(roomStats['monster']['type'], None, ['bold'])} in this room.")
             ...
 
 class start:
@@ -436,7 +471,7 @@ class start:
             elif "shop" in roomStats['feature'].keys():
                 # shop
                 while True:
-                    temp = tk.names.fullName(True, True, 3, 7, 3, 7)
+                    temp = tk.names.fullName(True, True, 3, 8, 3, 8)
                     if temp[0].lower() != playerStats['person2']['name'].lower() and temp[0].lower() != playerStats['person3']['name'].lower():
                         break
                 roomStats['feature']['shop']['keeper'] = f"{temp[0]} {temp[1]}"
@@ -457,7 +492,6 @@ class start:
                     allPlayers.remove(temp)
             else:
                 roomStats['feature'] = roomStats['feature']
-
 
         # monster stuffs
         if roomStats['feature'] != False:
@@ -492,17 +526,20 @@ class start:
     def setPlayer(playerStats):
         print("Hello player, what would you like to be named?")
         print("(min 3 letters, max 7 letters)")
-        temp = tk.inputHandling.safeInput(letters=True, numbers=False, symbols=False, spaces=False, minLetters=3, maxLetters=7)
+        temp = tk.inputHandling.safeInput(['letters'], 3, 8)
         print(f"{temp.lower().title()}. I like it.")
         playerStats['person1']['name'] = temp.lower()
         # other npcs
-        playerStats['person2']['name'] = random.choice(tk.names.allNames(3, 7))
-        playerStats['person3']['name'] = random.choice(tk.names.allNames(3, 7))
-        while playerStats['person3']['name'] == playerStats['person2']['name']:
-            playerStats['person3']['name'] = random.choice(tk.names.allNames(3, 7))
+        temp = tk.names.generateNames(['boy', 'girl'], 3, 8)
+        if playerStats['person1']['name'] in temp:
+            temp.remove(playerStats['person1']['name'])
+        playerStats['person2']['name'] = random.choice(temp)
+        temp.remove(playerStats['person2']['name'])
+        playerStats['person3']['name'] = random.choice(temp)
         playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
         playerStats['person2']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
         playerStats['person3']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
+        # create and show lobby
         print("Loading lobby...")
         print("(13 second wait max)")
         print()
@@ -520,104 +557,114 @@ start.setPlayer(playerStats)
 start.generate_room(monsterStats, monsterItems, chestLoot, shopItems, playerStats)
 
 
+if True:
+ # ------------------------
+ #   CHATGPT IDEAS SECTOR
+ # ------------------------
+ 
+ #   NPC SHOPPING
+ #  --------------
+ # I think the trick is to make the AI players feel like they're making their own decisions, rather than just running through scripted actions.
+ 
+ # For example:
+ # - One AI might buy a health potion because it's low on health.
+ # - Another might save its gold for a better weapon.
+ # - Another might sell an item it doesn't need.
+ # - They could occasionally leave without buying anything.
+ # And you don't need to make them super intelligent. Even a few simple rules and some randomness can make them feel surprisingly alive.
 
-# ------------------------
-#   CHATGPT IDEAS SECTOR
-# ------------------------
+ # One thing I'd aim for: make their decisions depend on their current health, inventory and gold. That way, two AI players visiting the same shop might behave completely differently.
 
-#   NPC SHOPPING
-#  --------------
-# I think the trick is to make the AI players feel like they're making their own decisions, rather than just running through scripted actions.
+ # For example, you could have each AI player:
+ # 1. Check their inventory.
+ # 2. Decide whether to sell something.
+ # 3. Check what they can afford.
+ # 4. Decide whether to buy something.
+ # 5. Repeat until they're finished or can't do anything else.
 
-# For example:
-# - One AI might buy a health potion because it's low on health.
-# - Another might save its gold for a better weapon.
-# - Another might sell an item it doesn't need.
-# - They could occasionally leave without buying anything.
-# And you don't need to make them super intelligent. Even a few simple rules and some randomness can make them feel surprisingly alive.
+ # I'd probably give each AI a shopping budget or spending limit too, so they don't blow all their gold immediately.
 
-# One thing I'd aim for: make their decisions depend on their current health, inventory and gold. That way, two AI players visiting the same shop might behave completely differently.
+ # One thing I'd avoid: making them buy everything they can afford. Give them priorities, just like a real player would have.
 
-# For example, you could have each AI player:
-# 1. Check their inventory.
-# 2. Decide whether to sell something.
-# 3. Check what they can afford.
-# 4. Decide whether to buy something.
-# 5. Repeat until they're finished or can't do anything else.
+ # You're essentially creating a random shopping order:
+ # 1. Randomly select one of the 3 players.
+ # 2. Randomly select one of the remaining 2.
+ # 3. The last player automatically goes third.
+ # 4. Each player takes their turn, performing however many actions they want.
+ # 5. Add a delay based on how many actions they performed.
+ # And the delay is a particularly nice touch. Someone who just buys one potion might take a couple of seconds, while someone who sells three items and buys two might take noticeably longer.
 
-# I'd probably give each AI a shopping budget or spending limit too, so they don't blow all their gold immediately.
+ # It also means the player won't always shop first or last, making each visit feel a little less scripted.
 
-# One thing I'd avoid: making them buy everything they can afford. Give them priorities, just like a real player would have.
+ # One little detail: I'd make sure the random order is generated once per shop visit, rather than rerolling it during the shopping process.
 
-# You're essentially creating a random shopping order:
-# 1. Randomly select one of the 3 players.
-# 2. Randomly select one of the remaining 2.
-# 3. The last player automatically goes third.
-# 4. Each player takes their turn, performing however many actions they want.
-# 5. Add a delay based on how many actions they performed.
-# And the delay is a particularly nice touch. Someone who just buys one potion might take a couple of seconds, while someone who sells three items and buys two might take noticeably longer.
+ # Health remaining	    Chance to consider buying
+ # 0–20%                100%
+ # 21–40%	            80%
+ # 41–60%	            50%
+ # 61–80%	            25%
+ # 81–100%	            10%
+ # These are starting values, not strict rules. You can tweak them after seeing how the AI behaves.
 
-# It also means the player won't always shop first or last, making each visit feel a little less scripted.
+ # Why I like this approach:
+ # - AI teammates won't ignore healing when they're nearly dead.
+ # - They can still prepare for future rooms when they're healthy.
+ # - They won't all behave identically if you randomise the final decision.
+ # One extra thought: make sure they also check whether they can afford the potion and whether they already have one. No point buying five health potions when they've already got three!
 
-# One little detail: I'd make sure the random order is generated once per shop visit, rather than rerolling it during the shopping process.
+ # That gives you AI that feels like it's making decisions, rather than just following a health threshold.
 
-# Health remaining	    Chance to consider buying
-# 0–20%	                100%
-# 21–40%	            80%
-# 41–60%	            50%
-# 61–80%	            25%
-# 81–100%	            10%
-# These are starting values, not strict rules. You can tweak them after seeing how the AI behaves.
+ # I'd go with the priority list, absolutely.
 
-# Why I like this approach:
-# - AI teammates won't ignore healing when they're nearly dead.
-# - They can still prepare for future rooms when they're healthy.
-# - They won't all behave identically if you randomise the final decision.
-# One extra thought: make sure they also check whether they can afford the potion and whether they already have one. No point buying five health potions when they've already got three!
+ # For example, one teammate might have:
+ # 1. Health potions
+ # 2. Better weapons
+ # 3. Armour
+ # 4. Food
+ # 5. Save gold
+ # Another might have:
+ # 1. Better weapons
+ # 2. Armour
+ # 3. Health potions
+ # 4. Gadgets
+ # 5. Save gold
 
-# That gives you AI that feels like it's making decisions, rather than just following a health threshold.
+ # Then, when they enter the shop:
+ # - Check their priorities from top to bottom.
+ # - Check whether they actually need the item.
+ # - Check whether they can afford it.
+ # - If they can, decide whether to buy it.
+ # - If not, move to the next priority.
+ # The part I especially like: you could give each teammate a slightly different priority list. That gives them individual shopping personalities without needing completely different AI scripts.
 
-# I'd go with the priority list, absolutely.
+ # OHHH, got you now! So the priority list is generated dynamically every time they enter the shop, based on what they actually need.
 
-# For example, one teammate might have:
-# 1. Health potions
-# 2. Better weapons
-# 3. Armour
-# 4. Food
-# 5. Save gold
-# Another might have:
-# 1. Better weapons
-# 2. Armour
-# 3. Health potions
-# 4. Gadgets
-# 5. Save gold
+ # For example:
+ # - Health is at 25% → Health potion gets high priority.
+ # - Weapon is weaker than shop options → New weapon gets high priority.
+ # - Inventory is full → Selling items gets high priority.
+ # - Plenty of gold but no useful upgrades → Saving gold becomes the sensible option.
+ # Then the AI works through that generated list from highest to lowest priority.
 
-# Then, when they enter the shop:
-# - Check their priorities from top to bottom.
-# - Check whether they actually need the item.
-# - Check whether they can afford it.
-# - If they can, decide whether to buy it.
-# - If not, move to the next priority.
-# The part I especially like: you could give each teammate a slightly different priority list. That gives them individual shopping personalities without needing completely different AI scripts.
+ # I actually prefer this over fixed priority lists. It means you only need one AI shopping system, and it adapts to each teammate's situation.
 
-# OHHH, got you now! So the priority list is generated dynamically every time they enter the shop, based on what they actually need.
-
-# For example:
-# - Health is at 25% → Health potion gets high priority.
-# - Weapon is weaker than shop options → New weapon gets high priority.
-# - Inventory is full → Selling items gets high priority.
-# - Plenty of gold but no useful upgrades → Saving gold becomes the sensible option.
-# Then the AI works through that generated list from highest to lowest priority.
-
-# I actually prefer this over fixed priority lists. It means you only need one AI shopping system, and it adapts to each teammate's situation.
-
-# I'd build the AI in roughly this order:
-# 1. Healing – stay alive.
-# 2. Weapons – deal more damage.
-# 3. Keys / miscellaneous – utility.
-# 4. Anything else – optional purchases.
+ # I'd build the AI in roughly this order:
+ # 1. Healing – stay alive.
+ # 2. Weapons – deal more damage.
+ # 3. Keys / miscellaneous – utility.
+ # 4. Anything else – optional purchases.
 
 
-# Ideas:
-# combination station
-# combines items into higher levels, upgrading their damage/healing per level
+ # Ideas:
+ # combination station
+ # combines items into higher levels, upgrading their damage/healing per level
+ ...
+
+
+
+
+# -------------------------------
+#   START OF OTHER NOTES SECTOR
+# -------------------------------
+
+# if {num} % 10 == 0:   checks if num is divisible by 10 with 0 remainder
