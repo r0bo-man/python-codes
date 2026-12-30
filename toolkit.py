@@ -204,7 +204,7 @@ class names:
         print("Checks are done.")
     
     def sortNames():
-        perLine = 13
+        perLine = 14
         for type_ in ['boy', 'girl', 'last']:
             for length in range(names.minLetters[type_], names.maxLetters[type_] + 1):
                 names_ = sorted(names.generateNames([type_], length, length))
@@ -217,71 +217,71 @@ class names:
                     misc.copyToClipboard(temp)
                 
     boys = {
-        3: ['abe', 'ace', 'ash', 'ben', 'cal', 'cam', 'dan', 'don', 'ean', 'eli', 'gus', 'hal', 'ian',
-            'ike', 'jay', 'jim', 'joe', 'jon', 'kai', 'ken', 'lee', 'leo', 'lev', 'mac', 'max', 'moe',
-            'raf', 'ray', 'rex', 'rob', 'ron', 'roy', 'sam', 'sol', 'ted', 'tim', 'tom', 'tye', 'zac'],
-        4: ['adam', 'alan', 'alex', 'amos', 'arlo', 'brad', 'carl', 'cody', 'cole', 'dean', 'drew', 'eric', 'ewan',
-            'ezra', 'finn', 'gary', 'hugo', 'ivan', 'jack', 'jett', 'josh', 'jude', 'kurt', 'kyle', 'levi', 'liam',
-            'luke', 'mark', 'matt', 'neil', 'noah', 'otto', 'owen', 'paul', 'ryan', 'sean', 'theo', 'troy', 'wade'],
-        5: ['aaron', 'asher', 'blake', 'brent', 'bruno', 'caleb', 'clive', 'david', 'dylan', 'elias', 'ellis', 'elton', 'ethan',
-            'felix', 'gavin', 'grant', 'harry', 'henry', 'howie', 'irvin', 'james', 'jason', 'kevin', 'lewis', 'lloyd', 'logan',
-            'lucas', 'lukas', 'marco', 'mason', 'mateo', 'nolan', 'oscar', 'peter', 'reece', 'ruben', 'ryder', 'wayne', 'zayne'],
-        6: ['adrian', 'albert', 'alfred', 'andrew', 'archer', 'arthur', 'callum', 'carlos', 'conrad', 'damien', 'daniel', 'darren', 'dennis',
-            'donald', 'edward', 'emmett', 'eugene', 'gareth', 'george', 'gordon', 'harvey', 'howard', 'hunter', 'jasper', 'jeremy', 'johnny',
-            'leonel', 'martin', 'martyn', 'marvin', 'morgan', 'nathan', 'oliver', 'oswald', 'philip', 'rupert', 'samuel', 'steven', 'wilbur'],
-        7: ['abraham', 'aldrich', 'anthony', 'bradley', 'brandon', 'cameron', 'chester', 'clifton', 'dominic', 'douglas', 'elliott', 'emerson', 'everett',
-            'forrest', 'freddie', 'gabriel', 'gilbert', 'gregory', 'kenneth', 'leonard', 'lincoln', 'malcolm', 'matthew', 'merrick', 'michael', 'orlando',
-            'patrick', 'quentin', 'randall', 'richard', 'roberto', 'spencer', 'stanley', 'terence', 'tristan', 'vincent', 'wallace', 'wilfred', 'zachary'],
-        8: ['alastair', 'anderson', 'augustus', 'benedict', 'benjamin', 'bernardo', 'bradford', 'bramwell', 'bromwell', 'callahan', 'clarence', 'columbus', 'courtney',
-            'dominick', 'emmanuel', 'franklin', 'fredrick', 'geoffrey', 'gilberto', 'harrison', 'ignatius', 'jeremiah', 'jonathan', 'lawernce', 'leighton', 'leonardo',
-            'marshall', 'matthais', 'mitchell', 'nicholas', 'percival', 'reginald', 'roderick', 'sheridan', 'sullivan', 'terrence', 'thaddeus', 'theodore', 'vincenzo'],
-        9: ['alexander', 'alexandre', 'archibald', 'augustine', 'balthazar', 'christian', 'christoph', 'cleveland', 'cornelius', 'demetrius', 'demitrius', 'dominique', 'donatello',
-            'ellington', 'evangelos', 'feliciano', 'ferdinand', 'florentin', 'francisco', 'frederick', 'guillermo', 'isidorius', 'jefferson', 'johnathan', 'lafayette', 'marcellus',
-            'maximiano', 'nathanael', 'nathaniel', 'nicodemus', 'peregrine', 'salvatore', 'sebastian', 'sebastien', 'timotheus', 'valentino', 'wenceslas', 'zachariah', 'zacharias']}
+        3: ['abe', 'ace', 'asa', 'ash', 'ben', 'cal', 'cam', 'dan', 'don', 'ean', 'eli', 'gus', 'hal', 'ian',
+            'ike', 'ira', 'jay', 'jim', 'joe', 'jon', 'kai', 'ken', 'lee', 'leo', 'lev', 'mac', 'max', 'moe',
+            'ned', 'raf', 'ray', 'rex', 'rob', 'ron', 'roy', 'sam', 'sol', 'ted', 'tim', 'tom', 'tye', 'zac'],
+        4: ['adam', 'alan', 'alex', 'amos', 'arlo', 'brad', 'carl', 'cody', 'cole', 'dean', 'drew', 'enzo', 'eric', 'ewan',
+            'ezra', 'finn', 'gary', 'hugo', 'ivan', 'jack', 'jett', 'josh', 'jude', 'kurt', 'kyle', 'lars', 'levi', 'liam',
+            'luke', 'mark', 'matt', 'neil', 'noah', 'otis', 'otto', 'owen', 'paul', 'ryan', 'sean', 'theo', 'troy', 'wade'],
+        5: ['aaron', 'asher', 'blake', 'brent', 'bruno', 'caleb', 'clive', 'cyrus', 'david', 'dylan', 'elias', 'ellis', 'elton', 'ethan',
+            'felix', 'gavin', 'grant', 'harry', 'henry', 'howie', 'irvin', 'james', 'jason', 'kevin', 'lewis', 'lloyd', 'logan', 'lucas',
+            'lukas', 'marco', 'mason', 'mateo', 'miles', 'nolan', 'oscar', 'peter', 'quinn', 'reece', 'ruben', 'ryder', 'wayne', 'zayne'],
+        6: ['adrian', 'albert', 'alfred', 'andrew', 'archer', 'arthur', 'callum', 'carlos', 'conrad', 'damien', 'daniel', 'darren', 'dennis', 'donald',
+            'duncan', 'edward', 'emmett', 'eugene', 'gareth', 'george', 'gordon', 'graham', 'harvey', 'howard', 'hunter', 'jasper', 'jeremy', 'johnny',
+            'leonel', 'martin', 'martyn', 'marvin', 'morgan', 'nathan', 'oliver', 'oswald', 'philip', 'rupert', 'samuel', 'steven', 'walter', 'wilbur'],
+        7: ['abraham', 'aldrich', 'anthony', 'bradley', 'brandon', 'cameron', 'cedrick', 'chester', 'clifton', 'desmond', 'dominic', 'douglas', 'elliott', 'emerson',
+            'everett', 'forrest', 'freddie', 'gabriel', 'gilbert', 'gregory', 'harland', 'kenneth', 'leonard', 'lincoln', 'malcolm', 'matthew', 'merrick', 'michael',
+            'orlando', 'patrick', 'quentin', 'randall', 'richard', 'roberto', 'spencer', 'stanley', 'terence', 'tristan', 'vincent', 'wallace', 'wilfred', 'zachary'],
+        8: ['alastair', 'algernon', 'anderson', 'augustus', 'benedict', 'benjamin', 'bernardo', 'bradford', 'bramwell', 'bromwell', 'callahan', 'clarence', 'columbus', 'courtney',
+            'dominick', 'emmanuel', 'franklin', 'frederic', 'fredrick', 'geoffrey', 'gilberto', 'harrison', 'ignatius', 'jeremiah', 'jonathan', 'lawernce', 'leighton', 'leonardo',
+            'marshall', 'matthais', 'mitchell', 'nicholas', 'octavian', 'percival', 'reginald', 'roderick', 'sheridan', 'sullivan', 'terrence', 'thaddeus', 'theodore', 'vincenzo'],
+        9: ['alexander', 'alexandre', 'archibald', 'augustine', 'aureliano', 'balthazar', 'cassander', 'christian', 'christoph', 'cleveland', 'cornelius', 'demetrius', 'demitrius', 'dominique',
+            'donatello', 'ellington', 'evangelos', 'feliciano', 'ferdinand', 'florentin', 'francisco', 'frederick', 'guillermo', 'isidorius', 'jefferson', 'johnathan', 'lafayette', 'marcellus',
+            'maximiano', 'nathanael', 'nathaniel', 'nicodemus', 'peregrine', 'salvatore', 'sebastian', 'sebastien', 'theodoric', 'timotheus', 'valentino', 'wenceslas', 'zachariah', 'zacharias']}
     girls = {
-        3: ['ada', 'amy', 'ana', 'ane', 'ann', 'ari', 'ava', 'bea', 'bev', 'bia', 'dot', 'emi', 'eva',
-            'eve', 'fay', 'flo', 'gia', 'ina', 'ivy', 'jen', 'joy', 'kim', 'kit', 'lea', 'liz', 'lou',
-            'may', 'meg', 'mia', 'pam', 'rae', 'ren', 'ria', 'sia', 'sky', 'sue', 'una', 'val', 'zoe'],
-        4: ['alma', 'anna', 'aria', 'barb', 'beth', 'cleo', 'cora', 'dawn', 'dora', 'ella', 'emma', 'erin', 'esme',
-            'faye', 'gina', 'gwen', 'hope', 'inez', 'irie', 'iris', 'jade', 'jane', 'jill', 'joan', 'kate', 'lara',
-            'lily', 'luna', 'maya', 'mila', 'nina', 'rose', 'ruby', 'sala', 'sara', 'tara', 'thea', 'vera', 'zoey'],
-        5: ['alice', 'amber', 'betty', 'carol', 'chloe', 'clara', 'daisy', 'della', 'edith', 'elise', 'eliza', 'ellie', 'emily',
-            'emmie', 'faith', 'flora', 'freya', 'goldy', 'grace', 'helen', 'janet', 'julia', 'karen', 'keira', 'laura', 'layla',
-            'lucia', 'maeve', 'maren', 'misty', 'molly', 'naomi', 'nella', 'paige', 'pippa', 'sarah', 'tessa', 'tiana', 'wendy'],
-        6: ['alicia', 'amelia', 'audrey', 'brenda', 'bretta', 'camila', 'carmen', 'celina', 'claire', 'danika', 'denise', 'elaina', 'elodie',
-            'esther', 'evelyn', 'gloria', 'hannah', 'janice', 'joanne', 'jolene', 'kendra', 'lauren', 'lilith', 'madlyn', 'marina', 'marion',
-            'maxine', 'miriam', 'nicole', 'phoebe', 'rachel', 'sheema', 'shelby', 'sienna', 'sophie', 'summer', 'sylvia', 'violet', 'willow'],
-        7: ['abigail', 'adeline', 'aleanor', 'annabel', 'brianna', 'bridget', 'cambria', 'camille', 'candice', 'celeste', 'corinne', 'delilah', 'eleanor',
-            'estelle', 'gillian', 'isadora', 'jasmine', 'jessica', 'kaitlyn', 'loretta', 'lucinda', 'mallory', 'maribel', 'marissa', 'matilda', 'melanie',
-            'monique', 'natasha', 'phoenix', 'rachell', 'rebecca', 'rosalie', 'rosalyn', 'roselyn', 'sabrina', 'shelley', 'synthia', 'theresa', 'vanessa'],
-        8: ['adelaide', 'angelica', 'angelina', 'annalise', 'beatrice', 'brooklyn', 'camellia', 'caroline', 'celestia', 'charlene', 'clarissa', 'cordelia', 'cornelia',
-            'danielle', 'delielle', 'delphine', 'dorothea', 'francine', 'georgina', 'glendora', 'harriett', 'isabelle', 'juliette', 'kathleen', 'lucienne', 'madeline',
-            'magnolia', 'marianne', 'marigold', 'meredith', 'penelope', 'rosalind', 'rosamond', 'rosemary', 'savannah', 'theodora', 'victoria', 'vivienne', 'winifred'],
-        9: ['alexandra', 'anastasia', 'angelique', 'annabelle', 'cassandra', 'catherine', 'celestina', 'celestine', 'charlotte', 'christina', 'elexandra', 'elizabeth', 'emmabelle',
-            'francesca', 'francisca', 'gabriella', 'gabrielle', 'genevieve', 'georgiana', 'gwendolyn', 'henrietta', 'jessamine', 'josephine', 'katherine', 'madeleine', 'marceline',
-            'maribelle', 'melisande', 'mirabelle', 'nicolette', 'priscilla', 'raffaella', 'rosalinda', 'sarabella', 'seraphina', 'stephanie', 'theodosia', 'valentina', 'veronique']}
+        3: ['ada', 'amy', 'ana', 'ane', 'ann', 'ari', 'ava', 'bea', 'bev', 'bia', 'dot', 'emi', 'eva', 'eve',
+            'fay', 'flo', 'gia', 'ida', 'ina', 'ivy', 'jen', 'joy', 'kim', 'kit', 'lea', 'liz', 'lou', 'may',
+            'meg', 'mia', 'nia', 'ora', 'pam', 'rae', 'ren', 'ria', 'sia', 'sky', 'sue', 'una', 'val', 'zoe'],
+        4: ['alma', 'anna', 'aria', 'barb', 'beth', 'cleo', 'cora', 'dawn', 'dora', 'ella', 'emma', 'erin', 'esme', 'etta',
+            'faye', 'gina', 'gwen', 'hope', 'inez', 'irie', 'iris', 'jade', 'jane', 'jill', 'joan', 'kate', 'lara', 'lena',
+            'lily', 'luna', 'maya', 'mila', 'nina', 'nora', 'rose', 'ruby', 'sala', 'sara', 'tara', 'thea', 'vera', 'zoey'],
+        5: ['alice', 'amber', 'betty', 'carol', 'chloe', 'clara', 'daisy', 'della', 'edith', 'elena', 'elise', 'eliza', 'ellie', 'emily',
+            'emmie', 'faith', 'flora', 'freya', 'goldy', 'grace', 'helen', 'irene', 'janet', 'julia', 'karen', 'keira', 'laura', 'layla',
+            'lucia', 'maeve', 'maren', 'misty', 'molly', 'nadia', 'naomi', 'nella', 'paige', 'pippa', 'sarah', 'tessa', 'tiana', 'wendy'],
+        6: ['alicia', 'amelia', 'audrey', 'brenda', 'bretta', 'camila', 'carmen', 'cecily', 'celina', 'claire', 'danika', 'denise', 'elaina', 'elodie',
+            'esther', 'evelyn', 'gloria', 'hannah', 'janice', 'joanne', 'jolene', 'kendra', 'lauren', 'lilith', 'louisa', 'madlyn', 'marina', 'marion',
+            'maxine', 'miriam', 'nicole', 'phoebe', 'rachel', 'sandra', 'sheema', 'shelby', 'sienna', 'sophie', 'summer', 'sylvia', 'violet', 'willow'],
+        7: ['abigail', 'adeline', 'aleanor', 'annabel', 'brianna', 'bridget', 'cambria', 'camille', 'candice', 'celeste', 'corinne', 'delilah', 'eleanor', 'estelle',
+            'evelina', 'gillian', 'isadora', 'jasmine', 'jessica', 'kaitlyn', 'loretta', 'lucinda', 'mallory', 'maribel', 'marissa', 'matilda', 'melanie', 'monique',
+            'natasha', 'ophelia', 'phoenix', 'rachell', 'rebecca', 'rosalie', 'rosalyn', 'roselyn', 'sabrina', 'shelley', 'synthia', 'tabitha', 'theresa', 'vanessa'],
+        8: ['adelaide', 'angelica', 'angelina', 'annalise', 'arabella', 'beatrice', 'brooklyn', 'camellia', 'caroline', 'celestia', 'charlene', 'clarissa', 'cordelia', 'cornelia',
+            'danielle', 'delielle', 'delphine', 'dorothea', 'emmeline', 'florence', 'francine', 'georgina', 'glendora', 'harriett', 'isabelle', 'juliette', 'kathleen', 'lucienne',
+            'madeline', 'magnolia', 'marianne', 'marigold', 'meredith', 'penelope', 'rosalind', 'rosamond', 'rosemary', 'savannah', 'theodora', 'victoria', 'vivienne', 'winifred'],
+        9: ['alexandra', 'anastasia', 'angelique', 'annabelle', 'anneliese', 'antonella', 'cassandra', 'catherine', 'celestina', 'celestine', 'charlotte', 'christina', 'elexandra', 'elizabeth',
+            'emmabelle', 'francesca', 'francisca', 'gabriella', 'gabrielle', 'genevieve', 'georgiana', 'gwendolyn', 'henrietta', 'jessamine', 'josephine', 'katherine', 'madeleine', 'magdalena',
+            'marceline', 'maribelle', 'melisande', 'mirabelle', 'nicolette', 'priscilla', 'raffaella', 'rosalinda', 'sarabella', 'seraphina', 'stephanie', 'theodosia', 'valentina', 'veronique']}
     last_names = {
-        4: ['bell', 'bush', 'cook', 'dyer', 'ford', 'frye', 'gage', 'gill', 'gove', 'gray', 'hall', 'hart', 'hays',
-            'hunt', 'kern', 'kerr', 'king', 'lane', 'loft', 'lyon', 'mann', 'moss', 'muir', 'nash', 'penn', 'pike',
-            'reed', 'remy', 'rice', 'ross', 'shaw', 'snow', 'tate', 'voss', 'ward', 'webb', 'west', 'wood', 'york'],
-        5: ['adams', 'aslan', 'baker', 'bates', 'booth', 'brown', 'byrne', 'clark', 'coyle', 'cross', 'dixon', 'dolan', 'doyle',
-            'drake', 'evans', 'floyd', 'gates', 'green', 'hayes', 'hicks', 'irons', 'irwin', 'jones', 'kelly', 'marlo', 'mills',
-            'moore', 'myers', 'noble', 'owens', 'perry', 'price', 'reese', 'slade', 'sloan', 'smith', 'stone', 'wells', 'young'],
-        6: ['abbott', 'arnold', 'barker', 'barlow', 'baxter', 'benson', 'booker', 'brooks', 'bryant', 'burton', 'carson', 'clarke', 'conway',
-            'crosby', 'dalton', 'fisher', 'foster', 'fowler', 'gibson', 'greene', 'henson', 'hughes', 'jansen', 'keller', 'lowell', 'miller',
-            'morris', 'murphy', 'parker', 'peters', 'porter', 'powers', 'ramsey', 'reeves', 'savage', 'simons', 'sutton', 'walker', 'walton'],
-        7: ['ashford', 'baldwin', 'barrett', 'bennett', 'carroll', 'chapman', 'collins', 'crawley', 'dawkins', 'dunford', 'edwards', 'ellison', 'fleming',
-            'garnett', 'garrett', 'gilmore', 'griffin', 'hancock', 'harwood', 'higgins', 'hodgson', 'holland', 'jenkins', 'manning', 'martins', 'parsons',
-            'pollard', 'presley', 'roberts', 'shelton', 'simmons', 'thomson', 'tindall', 'watkins', 'webster', 'wheeler', 'whitley', 'windsor', 'withers', 'a'],
-        8: ['ashcroft', 'bancroft', 'beckwith', 'blackett', 'bradshaw', 'carlisle', 'chadwick', 'chambers', 'clifford', 'crawford', 'danforth', 'eastwood', 'fletcher',
-            'hardwick', 'hargrove', 'harrigan', 'hastings', 'hatfield', 'hollings', 'johnston', 'kingsley', 'kirkland', 'langford', 'lockhart', 'lockwood', 'mcdonald',
-            'mcmillan', 'merriman', 'montague', 'newberry', 'nicholls', 'portillo', 'sinclair', 'sterling', 'tolliver', 'westcott', 'whitaker', 'winfield', 'woodruff'],
-        9: ['ainsworth', 'armstrong', 'beauchamp', 'bellinger', 'blackburn', 'blackwell', 'cavanaugh', 'covington', 'davenport', 'everstone', 'fairchild', 'gerritsen', 'haverford',
-            'hollister', 'kingsford', 'langstaff', 'middleton', 'northcott', 'pattersen', 'patterson', 'pemberley', 'pemberton', 'radcliffe', 'rodriguez', 'rosenthal', 'stanfield',
-            'stevenson', 'templeton', 'thornbury', 'treadwell', 'underwood', 'wadsworth', 'waterford', 'weatherly', 'westbrook', 'westerman', 'wetherell', 'whitfield', 'winterson'],
-        10: ['applewhite', 'bellingham', 'bennington', 'blackstone', 'carmichael', 'carrington', 'cornwallis', 'cunningham', 'eastbourne', 'everingham', 'farnsworth', 'fitzgerald', 'fothergill',
-             'gillingham', 'greenfield', 'harrington', 'haverstock', 'huntingdon', 'huntington', 'kensington', 'leonardsen', 'livingston', 'manningham', 'mcallister', 'merrifield', 'montgomery',
-             'pennington', 'rutherford', 'southworth', 'spellmeyer', 'stansfield', 'sutherland', 'vanderbilt', 'wainwright', 'weatherall', 'wellington', 'wilmington', 'winchester', 'wooldridge']}
+        4: ['bell', 'bush', 'cook', 'dunn', 'dyer', 'ford', 'frye', 'gage', 'gill', 'gove', 'gray', 'hall', 'hart', 'hays',
+            'hill', 'hunt', 'kern', 'kerr', 'king', 'knox', 'lane', 'loft', 'lyon', 'mann', 'moss', 'muir', 'nash', 'penn',
+            'pike', 'reed', 'remy', 'rice', 'ross', 'shaw', 'snow', 'tate', 'voss', 'ward', 'webb', 'west', 'wood', 'york'],
+        5: ['adams', 'aslan', 'baker', 'bates', 'booth', 'brown', 'burke', 'byrne', 'clark', 'coyle', 'cross', 'dixon', 'dolan', 'doyle',
+            'drake', 'evans', 'floyd', 'frost', 'gates', 'green', 'hayes', 'hicks', 'hodge', 'irons', 'irwin', 'jones', 'kelly', 'marlo',
+            'mills', 'moore', 'myers', 'noble', 'owens', 'perry', 'price', 'reese', 'slade', 'sloan', 'smith', 'stone', 'wells', 'young'],
+        6: ['abbott', 'arnold', 'barker', 'barlow', 'baxter', 'benson', 'booker', 'brooks', 'bryant', 'burton', 'carson', 'clarke', 'conway', 'crosby',
+            'dalton', 'fisher', 'foster', 'fowler', 'gibson', 'greene', 'henson', 'hughes', 'huxley', 'jansen', 'keller', 'lowell', 'miller', 'morris',
+            'morton', 'murphy', 'parker', 'peters', 'porter', 'powers', 'ramsey', 'reeves', 'savage', 'sawyer', 'simons', 'sutton', 'walker', 'walton'],
+        7: ['ashford', 'baldwin', 'barrett', 'beckett', 'bennett', 'carroll', 'chapman', 'collins', 'crawley', 'dawkins', 'dunford', 'edwards', 'ellison', 'fleming',
+            'garnett', 'garrett', 'gilmore', 'griffin', 'hancock', 'harwood', 'higgins', 'hodgson', 'holland', 'jenkins', 'manning', 'martins', 'parsons', 'pollard',
+            'presley', 'roberts', 'shelton', 'sherman', 'simmons', 'thomson', 'tindall', 'watkins', 'webster', 'wheeler', 'whitley', 'windsor', 'winters', 'withers'],
+        8: ['ashcroft', 'bancroft', 'beckwith', 'blackett', 'bradshaw', 'carlisle', 'chadwick', 'chambers', 'clifford', 'crawford', 'danforth', 'eastwood', 'fletcher', 'hardwick',
+            'hargrove', 'harrigan', 'hastings', 'hatfield', 'hollings', 'johnston', 'kingsley', 'kirkland', 'langford', 'lockhart', 'lockwood', 'mcdonald', 'mcmillan', 'merriman',
+            'montague', 'morrison', 'newberry', 'nicholls', 'portillo', 'sinclair', 'stanford', 'sterling', 'tolliver', 'westcott', 'whitaker', 'whitmore', 'winfield', 'woodruff'],
+        9: ['ainsworth', 'armstrong', 'beauchamp', 'bellinger', 'blackburn', 'blackwell', 'blackwood', 'cavanaugh', 'covington', 'davenport', 'everstone', 'fairchild', 'gerritsen', 'haverford',
+            'hawthorne', 'henderson', 'hollister', 'kingsford', 'langstaff', 'middleton', 'northcott', 'pattersen', 'patterson', 'pemberley', 'pemberton', 'radcliffe', 'rodriguez', 'rosenthal',
+            'stanfield', 'stevenson', 'templeton', 'thornbury', 'treadwell', 'underwood', 'wadsworth', 'waterford', 'weatherly', 'westbrook', 'westerman', 'wetherell', 'whitfield', 'winterson'],
+        10: ['applewhite', 'bellingham', 'bennington', 'blackstone', 'carmichael', 'carrington', 'cattermole', 'cornwallis', 'cranbourne', 'cunningham', 'eastbourne', 'everingham', 'farnsworth', 'fitzgerald',
+             'fothergill', 'gillingham', 'greenfield', 'harrington', 'haverstock', 'huntingdon', 'huntington', 'kensington', 'leonardsen', 'livingston', 'manningham', 'mcallister', 'merrifield', 'montgomery',
+             'pennington', 'rutherford', 'southworth', 'spellmeyer', 'stansfield', 'sutherland', 'thornfield', 'vanderbilt', 'wainwright', 'weatherall', 'wellington', 'wilmington', 'winchester', 'wooldridge']}
     
     minLetters = {
         "general": min(min(boys.keys()), min(girls.keys()), min(last_names.keys())),
@@ -468,7 +468,7 @@ class number:
             return maximum
         return num
 
-    def roman(num):
+    def romanify(num):
         if type(num) is not int:
             print("Please ensure that num is an int.")
             return ""
