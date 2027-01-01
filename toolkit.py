@@ -217,9 +217,23 @@ class names:
                     misc.copyToClipboard(temp)
 
     def addNew():
-        print("If the name is too short, type all Q")
-        print("If the name is too long, type all W")
-        print("If you just don't like the name, type all E")
+        usingChatGPT = False
+        print("Are you using ChatGPT to generate the names?")
+        temp = inputHandling.y_n()
+        if temp.lower()[0] == "y":
+            usingChatGPT = True
+        if usingChatGPT:
+            print("Send this to ChatGPT (auto-copied to clipboard, change the numbers as you want):")
+            temp = "Please generate me 1 name of each letter length of these types:\n"
+            temp = f"{temp}Boy names between {names.minLetters['boy']} and {names.maxLetters['boy']}\n"
+            temp = f"{temp}Girl names between {names.minLetters['girl']} and {names.maxLetters['girl']}\n"
+            temp = f"{temp}Last names between {names.minLetters['last']} and {names.maxLetters['last']}"
+            misc.copyToClipboard(temp)
+            print(temp)
+            print("Use these codes if you don't like the name suggested:")
+            print("If the name is too short, type all Q")
+            print("If the name is too long, type all W")
+            print("If you just don't like the name, type all E")
         newNames = {"boy": {}, "girl": {}, "last": {}}
         for type_ in ['boy', 'girl', 'last']:
             for length in range(names.minLetters[type_], names.maxLetters[type_] + 1):
@@ -241,10 +255,11 @@ class names:
                     temp = True
                 elif newNames[type_][length] == "e" * len(newNames[type_][length]):
                     temp = True
-        if temp:
+        if temp and usingChatGPT:
+            print("(copy + paste this into ChatGPT dialogue box)")
             print("Key:\nQ: too short\tW: too long\tE: I just don't like")
             print(newNames)
-            quit()
+            return
         for type_ in ['boy', 'girl', 'last']:
             for length in range(names.minLetters[type_], names.maxLetters[type_] + 1):
                 if type_ == "boy":
@@ -277,7 +292,7 @@ class names:
             'marvin', 'morgan', 'nathan', 'oliver', 'oswald', 'philip', 'rupert', 'samuel', 'steven', 'walter', 'wilbur'],
         7: ['abraham', 'aldrich', 'anthony', 'bradley', 'brandon', 'cameron', 'cedrick', 'chester', 'clifton', 'desmond', 'dominic',
             'douglas', 'elliott', 'emerson', 'everett', 'forrest', 'freddie', 'gabriel', 'gilbert', 'gregory', 'harland', 'kenneth',
-            'leonard', 'lincoln', 'lorenzo', 'malachi', 'malcolm', 'matthew', 'merrick', 'michael', 'orlando', 'patrick', 'quentin',
+            'leonard', 'lincoln', 'lorenzo', 'malachi', 'malcolm', 'matthew', 'merritt', 'michael', 'orlando', 'patrick', 'quentin',
             'randall', 'richard', 'roberto', 'spencer', 'stanley', 'terence', 'tristan', 'vincent', 'wallace', 'wilfred', 'zachary'],
         8: ['alastair', 'algernon', 'anderson', 'augustus', 'benedict', 'benjamin', 'bernardo', 'bradford', 'bramwell', 'bromwell', 'callahan',
             'clarence', 'columbus', 'courtney', 'dominick', 'emmanuel', 'franklin', 'frederic', 'fredrick', 'geoffrey', 'gilberto', 'harrison',
@@ -924,4 +939,4 @@ class inputHandling:
 # ---------------------------------
 #    END OF INPUTHANDLING SECTOR
 # ---------------------------------
-names.checkNames()
+names.addNew()
