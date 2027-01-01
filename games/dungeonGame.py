@@ -485,8 +485,8 @@ class start:
                     roomStats['feature']['shop']['items'][item]['cost'] = shopItems[item]['cost']
                     roomStats['feature']['shop']['items'][item]['stock'] = random.randint(shopItems[item]['minStock'], shopItems[item]['maxStock'])
                 roomStats['feature']['shop']['order'] = []
-                allPlayers = ['person1', 'person2', 'person3']
-                for _ in allPlayers:
+                allPlayers = alivePlayers(playerStats)
+                for _ in range(len(allPlayers)):
                     temp = random.choice(allPlayers)
                     roomStats['feature']['shop']['order'].append(temp)
                     allPlayers.remove(temp)
@@ -525,7 +525,7 @@ class start:
 
     def setPlayer(playerStats):
         print("Hello player, what would you like to be named?")
-        print("(min 3 letters, max 7 letters)")
+        print("(min 3 letters, max 8 letters)")
         temp = tk.inputHandling.safeInput(['letters'], 3, 8)
         print(f"{temp.lower().title()}. I like it.")
         playerStats['person1']['name'] = temp.lower()
@@ -533,9 +533,9 @@ class start:
         temp = tk.names.generateNames(['boy', 'girl'], 3, 8)
         if playerStats['person1']['name'] in temp:
             temp.remove(playerStats['person1']['name'])
-        playerStats['person2']['name'] = random.choice(temp)
-        temp.remove(playerStats['person2']['name'])
-        playerStats['person3']['name'] = random.choice(temp)
+        for current in ['person2', 'person3']:
+            playerStats[current]['name'] = random.choice(temp)
+            temp.remove(playerStats[current]['name'])
         playerStats['person1']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
         playerStats['person2']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
         playerStats['person3']['inventory'][0] = {"item": random.choice(['bat', 'ball', 'slingshot']), "level": 1}
@@ -553,11 +553,20 @@ class start:
         print()
         # time.sleep(float(f"{random.randint(1, 2)}.{random.randint(0, 9)}"))
 
+
+def alivePlayers(playerStats):
+    alive = []
+    for player in ['person1', 'person2', 'person3']:
+        playerStats[player]['health'] = tk.number.clamp(playerStats[player]['health'], 0, 100)
+        if playerStats[player]['health'] == 0:
+            alive.append(player)
+    return alive
+
 start.setPlayer(playerStats)
 start.generate_room(monsterStats, monsterItems, chestLoot, shopItems, playerStats)
 
 
-if True:
+if False: # chatgpt ideas
  # ------------------------
  #   CHATGPT IDEAS SECTOR
  # ------------------------
@@ -658,7 +667,8 @@ if True:
  # Ideas:
  # combination station
  # combines items into higher levels, upgrading their damage/healing per level
- ...
+
+ ... # gotta have so that i can close the section without deleting it
 
 
 
