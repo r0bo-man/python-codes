@@ -511,15 +511,40 @@ class room:
             ],
             750: [
                 f"{tk.text.format('750', None, ['bold'])} rooms... Surely the dungeon is running out of surprises.",
-                f"Your party has conquered {tk.text.format('499', None, ['bold'])} rooms. You're practically unstoppable.",
-                "Seven hundred and fifty rooms. An unbelievable achievement!"
+                f"Your party has conquered {tk.text.format('749', None, ['bold'])} rooms. You're practically unstoppable.",
+                f"{tk.text.format('Seven hundred and fifty', None, ['bold'])} rooms. An unbelievable achievement!"
             ],
             1000: [
                 f"{tk.text.format('ONE THOUSAND ROOMS', None, ['bold'])}. Your party has made history!",
-                f"{roomNum} rooms conquered. You are a true legend.",
+                f"{tk.text.format('1,000', None, ['bold'])} rooms conquered. You are a true legend.",
                 f"{tk.text.format('A thousand rooms', None, ['bold'])}... What started as an adventure has become a legacy."
+            ],
+            1500: [
+                f"{tk.text.format('One thousand five hundred rooms', None, ['bold'])}. Your party has achieved something few could even imagine.",
+                f"You've conquered {tk.text.format('1,499 rooms', None, ['bold'])}. The dungeon has yet to break you.",
+                f"{tk.text.format('Room 1,500!', None, ['bold'])}Your journey has become something extraordinary."
+            ],
+            3000: [
+                f"{tk.text.format('Three thousand rooms...', None, ['bold'])} Surely no adventurer has ever come this far.",
+                f"Your party has survived {tk.text.format('2,999 rooms.', None, ['bold'])} You're becoming a force to be reckoned with.",
+                f"{tk.text.format('Room 3,000.', None, ['bold'])} The dungeon itself seems unable to stop you."
+            ],
+            5000: [
+                f"{tk.text.format('Five thousand rooms conquered.', None, ['bold'])} Your party has become a legend.",
+                f"You've made it through {tk.text.format('4,999', None, ['bold'])} rooms. This is no ordinary adventure anymore.",
+                f"{tk.text.format('Room 5,000!', None, ['bold'])} An achievement worthy of history."
+            ],
+            7500: [
+                f"{tk.text.format('Seven thousand five hundred rooms.', None, ['bold'])} Is there even an end to this dungeon?",
+                f"Your party has conquered {tk.text.format('7,499 rooms', None, ['bold'])} rooms. Absolutely unbelievable.",
+                f"{tk.text.format('Room 7,500...', None, ['bold'])} You've ventured further than anyone could have expected."
+            ],
+            10000: [
+                f"{tk.text.format('TEN THOUSAND ROOMS!', None, ['bold'])} Your party has achieved the impossible!",
+                f"{tk.text.format('10,000 ROOMS CONQUERED!', None, ['bold'])} Your names will be remembered forever.",
+                f"{tk.text.format('YOU HAVE SURVIVED, TEN THOUSAND ROOMS!', None, ['bold'])} There are no words left to describe your achievement."
             ]}
-        if playerStats['roomsEncountered'] in specialRooms.keys():
+        if playerStats['roomsEncountered'] in specialRooms:
             print(random.choice(specialRooms[playerStats['roomsEncountered']]))
         else:
             print(random.choice(messages))
