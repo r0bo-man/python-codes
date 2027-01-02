@@ -436,7 +436,7 @@ class room:
         messages = [
             f"You go to the {roomNum} room.",
             f"You go onwards, towards the {roomNum} room.",
-            f"The {roomNum} room awaits, the party goes to it.",
+            f"The {roomNum} room awaits, the party enters it.",
             f"You make your way into the {roomNum} room.",
             f"You step into the {roomNum} room.",
             f"Your journey continues into the {roomNum} room.",
@@ -451,7 +451,57 @@ class room:
             f"You emerge into the {roomNum} room.",
             f"The path leads onwards to the {roomNum} room.",
             f"You leave the previous room behind and enter the {roomNum} room.",
-            f"You arrive at the {roomNum} room."
+            f"You arrive at the {roomNum} room.",
+            f"{tk.text.format(tk.number.commas(playerStats['roomsEncountered'] - 1), None, ['bold'])} rooms later, you reach the {roomNum} room.",
+            f"Already, you and your party got to the {roomNum} room.",
+            f"Already, your party got to the {roomNum} room.",
+            f"When you leave the hallway, you notice you are in the {roomNum} room.",
+            f"{tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}. That's more than 1. That's your current room number.",
+            f"You go to the, what was it again, right, the {roomNum} room.\nI'm scared of big numbers, you can't blame me.",
+            f"Have you gone through enough rooms yet, your already in the {roomNum} room.",
+            f"{roomNum} room already? Quite good if I do say myself.",
+            f"How many rooms is enough. You already have hit {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])} rooms.",
+            f"No way, {roomNum} rooms already?",
+            f"{tk.text.format(tk.number.commas(playerStats['roomsEncountered'] - 1), None, ['bold'])} rooms later, you've successfully earned yourself a cookie.\nI can't give one, I'm just the narrator.",
+            f"Is this your first time getting to the {roomNum} room? You seem to be an expert.",
+            f"How many rooms will satisfy you, this is the {roomNum} room.",
+            f"At what point do you think that you have travelled through enough, this is already the {roomNum} room.",
+            f"When do you think you have travelled enough, you've gone through {tk.text.format(tk.number.commas(playerStats['roomsEncountered'] - 1), None, ['bold'])} rooms already.",
+            f"Yippee, another room, that makes, {tk.text.format(tk.number.commas(playerStats['roomsEncountered'] - 1), None, ['bold'])} rooms beaten.",
+            f"Adventurer, you go on to the {roomNum} room. Still only the first floor.",
+            f"The {roomNum} room awaits, and you reach it, you, did it.",
+            f"This is taking a while, isn't it. But hey, on the bright side, you're on the {roomNum} room",
+            f"I forgot the room number, so uh, heres a random number: {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}.\nJust got a message, that's apparently right.",
+            f"You have survived through so much, and have reached the {roomNum} room.",
+            f"Man, theres a lot of rooms aren't there, this is less than 1% of all rooms, and its the {roomNum} one already.",
+            f'I heard this quote once "Why is it called rush hour when nothing moves?", anyway, you are on the {roomNum} room.',
+            f"psst, there is a secret set of secret messages that you can get for a 1 in 200 chance, good luck. ({roomNum} room by the way)",
+            f"You know I'm not actually controlling where you go, right?\nNow that you know that, you move onto the {roomNum} room.",
+            f"I wonder if you're reading these messages or just mashing through them.\nIf you do read, you're on the {roomNum} room. If you don't, you're lying.",
+            f"If you're wondering who I am, so am I.\nBut questioning life isn't part of the job, telling you room numbers is.\nWelcome to the {roomNum} room.",
+            f"I'm technically not supposed to talk to you directly. But you're in luck because I do.\n Room: {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}",
+            f"You didn't hear that from me. Don't go saying you did.\nAll you heard from me is that you're going to the {roomNum} room.",
+            f"Who designed this place? There are way too many rooms. I mean, your already going to the {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])} room",
+            f"I'm telling you, this dungeon gets bigger every time I look away.\nBut so does the room count. Already going to the {roomNum} room.",
+            f"Do you think the dungeon has an exit? Asking for a friend. Mabye its in this room, the {roomNum} room.",
+            f"Another room. Wonderful. Just wonderful. Number {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}.",
+            f"I really should have taken a different job. I'm now {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])} rooms in.",
+            f"You seem rather committed to this whole dungeon business. I'm just happy I'm getting paid.\nWelp, the {roomNum} room waits ahead.",
+            f"Have you considered taking a break? No? Okay. Time for the {roomNum} room.",
+            f"TIME FOR THE {roomNum} ROOM. COME ON ADVENTURER.",
+            f"I admire your determination. Questionable decision-making, but determination.\nIt's like you have played hit game Undertale and got to room {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}.",
+            f"You know you can leave, right? I can't, you're entering the {roomNum} room",
+            f"At this point, I think you live here in the {roomNum} room.",
+            f"I wonder what the dungeon's favourite colour is. Its favorite number is {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}, wait, thats your current room.",
+            f"Do you think monsters have hobbies? Probably counting to {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}.",
+            f"I forgot what I was going to say. Something about this room, like how it's the {roomNum} room.",
+            f"Did you know that the word 'room' starts with R? I bet you didn't, like how this room is the {roomNum} room.",
+            f"I wonder if anyone has ever counted all the bricks in here. I think there's about {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}.",
+            f"I wasn't supposed to say this, but there's probably something interesting ahead. Like the {roomNum} room.",
+            f"You go to the {roomNum} room and something tells me you're going to see this message again.",
+            f"I have a feeling you're being watched. Don't look at me. Anyway, lets ignore that feeling and go into the {roomNum} room.",
+            f"I know something you don't. Unfortunately, I've forgotten what it is. Oh wait, its that it's {roomNum} room time!",
+            f"This message was randomly selected. Just like me. Not just like this number: {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}"
         ]
         specialRooms = {
             1: [
@@ -462,7 +512,7 @@ class room:
             5: [
                 f"You've made it through {tk.text.format('4', None, ['bold'])} rooms. Your journey is underway.",
                 f"{tk.text.format('5', None, ['bold'])} rooms down, many more to go.",
-                f"Your party has hit {tk.text.format('5', None, ['bold'])} rooms. You're starting to find its footing in the dungeon."
+                f"Your party has hit {tk.text.format('5', None, ['bold'])} rooms. You're starting to find your footing in the dungeon."
             ],
             10: [
                 f"You've reached your second milestone: {tk.text.format('10', None, ['bold'])} rooms!",
@@ -522,7 +572,7 @@ class room:
             1500: [
                 f"{tk.text.format('One thousand five hundred rooms', None, ['bold'])}. Your party has achieved something few could even imagine.",
                 f"You've conquered {tk.text.format('1,499 rooms', None, ['bold'])}. The dungeon has yet to break you.",
-                f"{tk.text.format('Room 1,500!', None, ['bold'])}Your journey has become something extraordinary."
+                f"{tk.text.format('Room 1,500!', None, ['bold'])} Your journey has become something extraordinary."
             ],
             3000: [
                 f"{tk.text.format('Three thousand rooms...', None, ['bold'])} Surely no adventurer has ever come this far.",
@@ -536,7 +586,7 @@ class room:
             ],
             7500: [
                 f"{tk.text.format('Seven thousand five hundred rooms.', None, ['bold'])} Is there even an end to this dungeon?",
-                f"Your party has conquered {tk.text.format('7,499 rooms', None, ['bold'])} rooms. Absolutely unbelievable.",
+                f"Your party has conquered {tk.text.format('7,499 rooms.', None, ['bold'])} Absolutely unbelievable.",
                 f"{tk.text.format('Room 7,500...', None, ['bold'])} You've ventured further than anyone could have expected."
             ],
             10000: [
@@ -544,10 +594,23 @@ class room:
                 f"{tk.text.format('10,000 ROOMS CONQUERED!', None, ['bold'])} Your names will be remembered forever.",
                 f"{tk.text.format('YOU HAVE SURVIVED, TEN THOUSAND ROOMS!', None, ['bold'])} There are no words left to describe your achievement."
             ]}
+        print(len(messages))
         if playerStats['roomsEncountered'] in specialRooms:
             print(random.choice(specialRooms[playerStats['roomsEncountered']]))
         else:
-            print(random.choice(messages))
+            if random.randint(1, 200) == 1:
+                messages = [
+                    "Oh! You actually got this message. I wasn't expecting that.",
+                    "Congratulations. You've wasted a perfectly good random number.",
+                    "This message is rarer than finding a useful rock. Don't ask how I know.",
+                    "I've been waiting a long time for someone to see this.",
+                    "You should probably take a screenshot. I don't think you'll see this again.",
+                    "There's a 1 in 200 chance of getting this message."
+                ]
+                print(random.choice(messages))
+                print(f"Anyway, current room: {tk.text.format(tk.number.commas(playerStats['roomsEncountered']), None, ['bold'])}.")
+            else:
+                print(random.choice(messages))
         room.checkRoom(roomStats, playerStats, shopItems, itemStats)
 
     def checkRoom(roomStats, playerStats, shopItems, itemStats):
