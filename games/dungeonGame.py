@@ -162,12 +162,21 @@ class combineStation:
             print("You do not have any items that can be combined.")
             print("You have to leave the combine station since you can't use it.")
             combineStation.leaveCombineStation(playerStats)
+
+        ...
+
         print("What would you like to combine?")
-        itemNumber = 0
+        temp = []
         for item in playerStats['person1']['inventory']:
             if type(item) is dict and "level" in item:
-                itemNumber += 1
-                print(f"·{itemNumber}·\t·Current level: {tk.number.romanify(item['level'])}·\t·{item['item']}·")
+                temp.append(item)
+        hasDuplicates = False
+        for item in temp:
+            for item1 in temp:
+                if item == item1:
+                    hasDuplicates = True
+                
+            # print(f"·{itemNumber}·\t·Current level: {tk.number.romanify(item['level'])}·\t·{item['item']}·")
         itemNumber += 1
         print(f"·{itemNumber}·\t·Leave·")
         while True:
@@ -422,29 +431,134 @@ class shop:
 
 class room:
     def go_to_room(roomStats, playerStats, shopItems, itemStats):
-        temp = f"{tk.number.commas(playerStats['roomsEncountered'])}{tk.number.suffixGenerator(playerStats['roomsEncountered'])}"
-        print(f"You go to the {tk.text.format(temp, None, ['bold'])} room.")
+        roomNum = f"{tk.number.commas(playerStats['roomsEncountered'])}{tk.number.suffixGenerator(playerStats['roomsEncountered'])}"
+        roomNum = tk.text.format(roomNum, None, ['bold'])
+        go_to_room_messages = [
+            f"You go to the {roomNum} room.",
+            f"You go onwards, towards the {roomNum} room.",
+            f"The {roomNum} room awaits, the party goes to it.",
+            f"You make your way into the {roomNum} room.",
+            f"You step into the {roomNum} room.",
+            f"Your journey continues into the {roomNum} room.",
+            f"The {roomNum} room lies ahead. You enter.",
+            f"Your party ventures into the {roomNum} room.",
+            f"You push onwards to the {roomNum} room.",
+            f"Another challenge awaits in the {roomNum} room.",
+            f"The {roomNum} room awaits your arrival.",
+            f"You venture forth into the {roomNum} room.",
+            f"The corridor leads you to the {roomNum} room.",
+            f"You follow the passage into the {roomNum} room.",
+            f"You emerge into the {roomNum} room.",
+            f"The path leads onwards to the {roomNum} room.",
+            f"You leave the previous room behind and enter the {roomNum} room.",
+            f"You arrive at the {roomNum} room."
+        ]
+        print(random.choice(go_to_room_messages))
         room.checkRoom(roomStats, playerStats, shopItems, itemStats)
 
     def checkRoom(roomStats, playerStats, shopItems, itemStats):
-        if 'combine station' in list(roomStats['feature'].keys()):
-            print(f"There is a {tk.text.format('combine station', None, ['bold'])} in this room.")
-            print("Your party goes up to it.")
+        if 'combine station' in roomStats['feature']:
+            feature = tk.text.format("combine station", None, ['bold'])
+            messages = [
+                f"Your party discovers a {feature}",
+                f"There is a {feature} in this room.",
+                f"You spot a {feature} nearby.",
+                f"Your party approaches the {feature}.",
+                f"A {feature} catches your eye.",
+                f"A {feature} catches your attention.",
+                f"You notice a {feature} in the corner of the room.",
+                f"You stumble upon a {feature}.",
+                f"A {feature} stands before you.",
+                f"You find a {feature} waiting to be used.",
+                f"Your party makes its way over to a {feature}."
+            ]
+            print(random.choice(messages))
             combineStation.go_to_combineStation(playerStats)
-        if 'shop' in list(roomStats['feature'].keys()):
-            print(f"There is a {tk.text.format('shop', None, ['bold'])} in this room.")
-            print("Your party goes up to it.")
+        elif 'shop' in roomStats['feature']:
+            feature = tk.text.format("shop", None, ['bold'])
+            messages = [
+                f"Your party discovers a {feature}.",
+                f"There is a {feature} in this room.",
+                f"You spot a {feature} nearby.",
+                f"A {feature} catches your attention.",
+                f"You notice a {tk.text.format('shopkeeper', None, ['bold'])} waiting for customers.",
+                f"Your party approaches a {feature}.",
+                f"You stumble upon a {feature}.",
+                f"A {feature} stands at the edge of the room.",
+                f"You find a {tk.text.format('shopkeeper', None, ['bold'])} ready to trade.",
+                f"Your party makes its way over to a {feature}."
+            ]
+            print(random.choice(messages))
             shop.go_to_shop(roomStats, playerStats, shopItems, itemStats)
-        if 'chest' in list(roomStats['feature'].keys()) and roomStats['monster']:
-            print(f"There is a {tk.text.format('chest', None, ['bold'])} in this room.")
-            print(f"But there is also {tk.text.a_an(roomStats['monster']['type'])} {tk.text.format(roomStats['monster']['type'], None, ['bold'])}.")
-            print(f"You have to defeat the {tk.text.format(roomStats['monster']['type'], None, ['bold'])} before you can go to the {tk.text.format('chest', None, ['bold'])}.")
+        elif 'chest' in roomStats['feature'] and roomStats['monster']:
+            chest_ = tk.text.format("chest", None, ['bold'])
+            monster_ = tk.text.format(roomStats['monster']['type'], None, ['bold'])
+            monster_a_an = tk.text.a_an(roomStats['monster']['type'])
+            messages = [
+                f"Your party discovers a {chest_} but there's {monster_a_an} {monster_} guarding it.",
+                f"You spot a {chest_} in the corner of this room, but {monster_a_an} {monster_} stands in your way.",
+                f"There's a {chest_} nearby, but you'll have to deal with the {monster_} first.",
+                f"Your party approaches a {chest_}, only to find {monster_a_an} {monster_} protecting it.",
+                f"{monster_a_an.title()} {monster_} stands between your party and a {chest_}.",
+                f"You notice a {chest_} in the corner, guarded by {monster_a_an} {monster_}.",
+                f"There's treasure to be found, but {monster_a_an} {monster_} won't make it easy.",
+                f"Your party spots a {chest_}, but {monster_a_an} {monster_} has other plans.",
+                f"A {chest_} awaits you, but first, {monster_a_an} {monster_} has to be defeated.",
+                f"Your party spots a {chest_} in the distance.\nHowever, there is {monster_a_an} {monster_} in the way.",
+                f"A {chest_} sits in the corner.\nBut you have to defeat {monster_a_an} {monster_}.",
+                f"A {chest_} lies ahead. Who knows what could be inside?\nBut before you can open it, there is {monster_a_an} {monster_} blocking it.",
+                f"The room contains a {chest_}.\nBut it also contains {monster_a_an} {monster_} that you must defeat first."
+            ]
+            print(random.choice(messages))
             ...
-        if 'chest' in list(roomStats['feature'].keys()) and not roomStats['monster']:
-            print(f"There is a {tk.text.format('chest', None, ['bold'])} in this room.")
+        elif 'chest' in roomStats['feature'].keys() and not roomStats['monster']:
+            feature = tk.text.format("chest", None, ['bold'])
+            messages = [
+                f"Your party discovers a {feature}.",
+                f"There is a {feature} in this room.",
+                f"You spot a {feature} nearby.",
+                f"A {feature} catches your attention.",
+                f"You notice a {feature} tucked away in the corner.",
+                f"Your party approaches a {feature}.",
+                f"You stumble upon a {feature}.",
+                f"A {feature} sits waiting to be opened.",
+                f"You find a {feature} hidden in the room.",
+                f"Your party makes its way over to a {feature}."
+            ]
+            print(random.choice(messages))
             ...
-        if roomStats['monster'] and 'chest' not in list(roomStats['feature'].keys()):
-            print(f"There is {tk.text.a_an(roomStats['monster']['type'])} {tk.text.format(roomStats['monster']['type'], None, ['bold'])} in this room.")
+        elif roomStats['monster'] and 'chest' not in roomStats['feature'].keys():
+            monster = tk.text.format(roomStats['monster']['type'], None, ['bold'])
+            monster_a_an = tk.text.a_an(roomStats['monster']['type'])
+            messages = [
+                f"Your party encounters {monster_a_an} {monster}.",
+                f"There is {monster_a_an} {monster} in this room.",
+                f"You spot {monster_a_an} {monster} nearby.",
+                f"{monster_a_an.title()} {monster} catches your attention.",
+                f"You notice {monster_a_an} {monster} standing in your way.",
+                f"You stumble upon {monster_a_an} {monster}.",
+                f"{monster_a_an.title()} {monster} blocks your path.",
+                f"You find {monster_a_an} {monster} lurking in the room.",
+                f"Your party is confronted by {monster_a_an} {monster}."
+            ]
+            print(random.choice(messages))
+            ...
+        else: # empty room
+            messages = [
+                "Your party enters an empty room.",
+                "There appears to be nothing of interest in this room.",
+                "You look around, but find nothing.",
+                "The room is completely empty.",
+                "Your party finds itself in an unusually quiet room.",
+                "There's nothing here but empty space.",
+                "The room seems to have been abandoned.",
+                "You step into an empty room. Nothing catches your attention.",
+                "The room is quiet, with nothing but silence surrounding you.",
+                "Your party ventures into a room with nothing inside.",
+                "You find yourself in a rather unremarkable room.",
+                "The room holds no surprises."
+            ]
+            print(random.choice(messages))
             ...
 
 class start:
@@ -490,6 +604,9 @@ class start:
                     temp = random.choice(allPlayers)
                     roomStats['feature']['shop']['order'].append(temp)
                     allPlayers.remove(temp)
+            elif "combine station" in roomStats['feature'].keys():
+                uses = random.randint(6, 13)
+                roomStats['feature']['combine station']['uses'] = uses
             else:
                 roomStats['feature'] = roomStats['feature']
 
@@ -544,14 +661,14 @@ class start:
         print("(13 second wait max)")
         print()
         print(f"1·   {playerStats['person1']['name'].lower().title()}")
-        # time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
+        time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
         print(f"2·   {playerStats['person2']['name'].lower().title()}")
-        # time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
+        time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
         print(f"3·   {playerStats['person3']['name'].lower().title()}")
         print("Entering the dungeon.")
         print("(after this point, you can type 'info' wherever it isn't a yes or no to see info.)")
         print()
-        # time.sleep(float(f"{random.randint(1, 2)}.{random.randint(0, 9)}"))
+        time.sleep(float(f"{random.randint(1, 2)}.{random.randint(0, 9)}"))
 
 
 def alivePlayers(playerStats):
