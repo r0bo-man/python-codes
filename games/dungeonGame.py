@@ -433,7 +433,7 @@ class room:
     def go_to_room(roomStats, playerStats, shopItems, itemStats):
         roomNum = f"{tk.number.commas(playerStats['roomsEncountered'])}{tk.number.suffixGenerator(playerStats['roomsEncountered'])}"
         roomNum = tk.text.format(roomNum, None, ['bold'])
-        go_to_room_messages = [
+        messages = [
             f"You go to the {roomNum} room.",
             f"You go onwards, towards the {roomNum} room.",
             f"The {roomNum} room awaits, the party goes to it.",
@@ -453,7 +453,76 @@ class room:
             f"You leave the previous room behind and enter the {roomNum} room.",
             f"You arrive at the {roomNum} room."
         ]
-        print(random.choice(go_to_room_messages))
+        specialRooms = {
+            1: [
+                f"Your journey begins in the {roomNum} room.",
+                f"A new adventure awaits. You enter the {roomNum} room.",
+                "Your party takes its first steps into the dungeon."
+            ],
+            5: [
+                f"You've made it through {tk.text.format('4', None, ['bold'])} rooms. Your journey is underway.",
+                f"{tk.text.format('5', None, ['bold'])} rooms down, many more to go.",
+                f"Your party has hit {tk.text.format('5', None, ['bold'])} rooms. You're starting to find its footing in the dungeon."
+            ],
+            10: [
+                f"You've reached your second milestone: {tk.text.format('10', None, ['bold'])} rooms!",
+                f"{tk.text.format('Nine', None, ['bold'])} rooms down. Your adventure continues.",
+                f"Your party has survived its first {tk.text.format('9', None, ['bold'])} rooms."
+            ],
+            25: [
+                f"{tk.text.format('24', None, ['bold'])} rooms behind you, going into {tk.text.format('25', None, ['bold'])}. You're making good progress.",
+                "A quarter of a hundred rooms conquered! Nice job!",
+                f"Your party has made it through {tk.text.format('24', None, ['bold'])} rooms. Keep pushing forward."
+            ],
+            50: [
+                f"{tk.text.format('49', None, ['bold'])} rooms conquered. Your journey is far from over.",
+                "Half a hundred rooms behind you. What's next?",
+                f"Your party has survived {tk.text.format('49', None, ['bold'])} rooms. Not bad!"
+            ],
+            75: [
+                f"{tk.text.format('74', None, ['bold'])} rooms down. You're getting further than most.",
+                f"Room {tk.text.format('75', None, ['bold'])}, your party has come a long way through the dungeon.",
+                "Three quarters of a hundred rooms conquered!"
+            ],
+            100: [
+                f"{tk.text.format('100', None, ['bold'])} rooms... You've made it further than most adventurers.",
+                "One hundred rooms conquered. What an achievement!",
+                f"Your party reaches the {roomNum} room. The journey continues."
+            ],
+            150: [
+                f"{tk.text.format('149', None, ['bold'])} rooms behind you. You're becoming a seasoned adventurer.",
+                f"Your party has pushed through {tk.text.format('149', None, ['bold'])} rooms!",
+                f"{tk.text.format('149', None, ['bold'])} rooms conquered. There's no turning back now."
+            ],
+            200: [
+                f"{tk.text.format('200', None, ['bold'])} rooms! Your party has come an incredible distance.",
+                "You have somehow reached room two-hundred. You're no ordinary adventurer.",
+                f"Your journey has reached {tk.text.format('200', None, ['bold'])} rooms. Keep going!"
+            ],
+            300: [
+                f"{tk.text.format('299', None, ['bold'])} rooms down. You're becoming a legend.",
+                f"Your party has conquered {tk.text.format('299', None, ['bold'])} rooms. Incredible!",
+                "Three hundred rooms... The dungeon has tested you, but you're still standing."
+            ],
+            500: [
+                f"{tk.text.format('499', None, ['bold'])} rooms conquered. Few adventurers make it this far.",
+                "Half a thousand rooms. Your journey is becoming legendary.",
+                f"Your party has survived {tk.text.format('499', None, ['bold'])} rooms. What a feat!"
+            ],
+            750: [
+                f"{tk.text.format('750', None, ['bold'])} rooms... Surely the dungeon is running out of surprises.",
+                f"Your party has conquered {tk.text.format('499', None, ['bold'])} rooms. You're practically unstoppable.",
+                "Seven hundred and fifty rooms. An unbelievable achievement!"
+            ],
+            1000: [
+                f"{tk.text.format('ONE THOUSAND ROOMS', None, ['bold'])}. Your party has made history!",
+                f"{roomNum} rooms conquered. You are a true legend.",
+                f"{tk.text.format('A thousand rooms', None, ['bold'])}... What started as an adventure has become a legacy."
+            ]}
+        if playerStats['roomsEncountered'] in specialRooms.keys():
+            print(random.choice(specialRooms[playerStats['roomsEncountered']]))
+        else:
+            print(random.choice(messages))
         room.checkRoom(roomStats, playerStats, shopItems, itemStats)
 
     def checkRoom(roomStats, playerStats, shopItems, itemStats):
@@ -473,7 +542,7 @@ class room:
                 f"Your party makes its way over to a {feature}."
             ]
             print(random.choice(messages))
-            combineStation.go_to_combineStation(playerStats)
+            combineStation.go_to_combineStation(playerStats, itemStats)
         elif 'shop' in roomStats['feature']:
             feature = tk.text.format("shop", None, ['bold'])
             messages = [
@@ -661,14 +730,14 @@ class start:
         print("(13 second wait max)")
         print()
         print(f"1·   {playerStats['person1']['name'].lower().title()}")
-        time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
+        # time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
         print(f"2·   {playerStats['person2']['name'].lower().title()}")
-        time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
+        # time.sleep(float(f"{random.randint(3, 7)}.{random.randint(0, 9)}"))
         print(f"3·   {playerStats['person3']['name'].lower().title()}")
         print("Entering the dungeon.")
         print("(after this point, you can type 'info' wherever it isn't a yes or no to see info.)")
         print()
-        time.sleep(float(f"{random.randint(1, 2)}.{random.randint(0, 9)}"))
+        # time.sleep(float(f"{random.randint(1, 2)}.{random.randint(0, 9)}"))
 
 
 def alivePlayers(playerStats):
